@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>marginとpaddingの違い｜図解と実験</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;color:#1b3244;background:#fff;font:16px/1.9 "Yu Gothic Medium","Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:780px;padding:38px 24px 68px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.5;letter-spacing:.01em;text-wrap:balance}
+h1{font-size:clamp(25px,5vw,36px);margin:0 0 22px}
+h2{font-size:23px;margin:48px 0 16px;padding-top:18px;border-top:1px solid #ccd9df}
+h3{font-size:19px;margin-top:32px}
+img{display:block;width:100%;max-width:672px;height:auto;margin:24px auto}
+ul,ol{padding-left:1.55em}li{margin-bottom:.55em}
+li::marker,a{color:#006c5c}a{text-underline-offset:4px}
+code{font: .94em/1.55 Consolas,monospace;color:#0c6157;background:#eef6f4;border-radius:4px;padding:1px 4px}
+pre{padding:18px 20px;background:#162e42;border-radius:10px;white-space:pre-wrap;line-height:1.52}
+pre code{color:#f5f8fc;font-size:14px;padding:0;background:none}em{color:#89e6cb;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:.96em}th,td{padding:.65em;text-align:left;border-bottom:1px solid #cfdde2}th{background:#eaf4f3}td:first-child{font-weight:bold}
+#demo{background:#eff4f7;border:1px solid #dde8eb;border-radius:16px;padding:20px;scroll-margin:12px}
+.tools,.examples{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label,.heading,.bar{display:flex;justify-content:space-between;align-items:center;gap:5px;font-weight:bold}
+input{width:100%;accent-color:#037263;margin:0;display:block;height:30px;cursor:pointer}
+output,b{color:#006252;font-variant-numeric:tabular-nums}
+.bar{margin:6px 0 16px;color:#4e6372;font-weight:400}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #9aaeb8;border-radius:8px;background:white;color:#183a4e;cursor:pointer}
+button:hover{background:#e6f2f0}
+.sample{background:white;border-radius:10px}
+.heading{font-size:15px;margin:12px 14px 0}
+.area{display:flex;justify-content:center;align-items:flex-start;padding-top:13px;min-height:214px}
+.boundary{outline:1.5px dashed #6f8190;display:flow-root;background:#fff;flex:none}
+.box{margin:30px;padding:20px;border:2px solid #f2ed20;background-color:lightblue;box-sizing:content-box;width:100px;box-shadow:0 0 0 1px #836e174a}
+.box span{display:block;text-align:center;line-height:26px;outline:1px dotted #306078;font-size:16px}
+.note{color:#425968;font-size:14px;margin:12px 0}#demo pre{margin:0}
+@media(max-width:680px){
+body{padding:24px 16px 50px;font-size:15px}h2{font-size:20px;margin-top:32px}
+#demo{margin:0 -9px;padding:10px}.tools{gap:10px}.examples{grid-template-columns:1fr;gap:10px}
+pre{padding:12px}pre code{font-size:13px}th,td{padding:8px 5px;font-size:13px}
+label{font-size:14px}.area{min-height:0;padding:12px 0 15px}button{font-size:13px}
+}
+</style>
+<main>
+<h1 id="marginとpaddingの違い">marginとpaddingの違い</h1><a href="#demo">余白を動かすデモへ ↓</a>
+<p><strong>枠線の外側に余白を作るのが <code>margin</code>、内側に余白を作るのが <code>padding</code> です。</strong></p>
+<p>例えば、枠線のあるカードを2枚並べたとします。カード同士を離したいときは <code>margin</code> を、カードの中の文字を枠線から離したいときは <code>padding</code> を使います。</p>
+<h2 id="枠線を基準に余白の位置を見てみよう">枠線を基準に、余白の位置を見てみよう</h2>
+<p>CSSでは、要素を箱として扱います。箱の内側から順に、次の4つの領域があります。この仕組みを<strong>ボックスモデル</strong>と呼びます。</p>
+<ol type="1">
+<li><strong>content（内容）</strong> は、文章や画像が入る領域です。</li>
+<li><strong>padding（内側の余白）</strong> は、内容と枠線の間にあります。</li>
+<li><strong>border（枠線）</strong> は、内容と内側の余白を囲みます。</li>
+<li><strong>margin（外側の余白）</strong> は、枠線の外側にあります。</li>
+</ol>
+<p>次の図では、白い内容領域の大きさをそろえ、片方の余白だけを30pxにしています。黄色の枠線は、どこにあるでしょうか。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpsYW5nPSJqYSIgd2lkdGg9IjY3MiIgaGVpZ2h0PSIzNzIiIHZpZXdCb3g9IjAgMCA0NDggMjQ4IiByb2xlPSJpbWciPjx0aXRsZT7mnqDnt5rjgajkvZnnmb3jga7kvY3nva48L3RpdGxlPjxkZXNjPuWQjOOBmOWGheWuuemgmOWfn+OBp+OAgeW3puOBr3BhZGRpbmfjgaDjgZHjgpIzMHB444CB5Y+z44GvbWFyZ2lu44Gg44GR44KSMzBweOOBq+ioreWumuOAgum7hOiJsuOBhOaeoOe3muOBruWGheWBtOOBjHBhZGRpbmfjgIHlpJblgbTjgYxtYXJnaW7jgII8L2Rlc2M+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0NDgiIGhlaWdodD0iMjQ4IiBmaWxsPSIjZjNmNmY5IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgcng9IjE0Ii8+CjxnIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIEpQLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgo8ZyBpZD0icGFkZGluZy1leGFtcGxlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTYgMCkiPgo8dGV4dCB4PSIwIiB5PSIzMiIgZmlsbD0iIzE5MmQ0MiIgZm9udC1zaXplPSIxOCIgPnBhZGRpbmc6IDMwcHg8L3RleHQ+CjxyZWN0IHg9Ii05NiIgeT0iNTEiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTM4IiBmaWxsPSIjZmZkZjM4IiBzdHJva2U9IiMzMzQ2NWEiIHN0cm9rZS13aWR0aD0iMS4zIiAvPgo8cmVjdCB4PSItOTAiIHk9IjU3IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjEyNiIgZmlsbD0iI2E0ZTRjOSIgc3Ryb2tlPSIjM2I0OTVhIiBzdHJva2Utd2lkdGg9IjEiIC8+CjxyZWN0IHg9Ii00OCIgeT0iOTkiIHdpZHRoPSI5NiIgaGVpZ2h0PSI0MiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMjc2ZTU5IiBzdHJva2Utd2lkdGg9IjEuMyIgLz4KPHRleHQgeD0iMCIgeT0iMTI2IiBmaWxsPSIjMTkyZDQyIiBmb250LXNpemU9IjE2IiA+Y29udGVudDwvdGV4dD4KPHBhdGggZD0iTSAtMzEgNjAgdjM2IE0gLTM2IDY2IGw1IC02IDUgNiBNIC0zNiA5MCBsNSA2IDUgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNTkzZCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMTEiIHk9Ijg0IiBmaWxsPSIjMDA1OTNkIiBmb250LXNpemU9IjE3IiA+MzBweDwvdGV4dD4KPHRleHQgeD0iMCIgeT0iMjI0IiBmaWxsPSIjMTkyZDQyIiBmb250LXNpemU9IjE4IiA+5p6g57ea44Gu5YaF5YG0PC90ZXh0Pgo8L2c+CjxnIGlkPSJtYXJnaW4tZXhhbXBsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMyIDApIj4KPHRleHQgeD0iMCIgeT0iMzIiIGZpbGw9IiMxOTJkNDIiIGZvbnQtc2l6ZT0iMTgiID5tYXJnaW46IDMwcHg8L3RleHQ+CjxyZWN0IHg9Ii05NiIgeT0iNTEiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTM4IiBmaWxsPSIjZmZkMTlkIiBzdHJva2U9IiNjNjdhMzAiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz4KPHJlY3QgeD0iLTU0IiB5PSI5MyIgd2lkdGg9IjEwOCIgaGVpZ2h0PSI1NCIgZmlsbD0iI2ZmZGYzOCIgc3Ryb2tlPSIjMzM0NjVhIiBzdHJva2Utd2lkdGg9IjEuMyIgLz4KPHJlY3QgeD0iLTQ4IiB5PSI5OSIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjQyIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjM2I0OTVhIiBzdHJva2Utd2lkdGg9IjEiIC8+Cjx0ZXh0IHg9IjAiIHk9IjEyNiIgZmlsbD0iIzE5MmQ0MiIgZm9udC1zaXplPSIxNiIgPmNvbnRlbnQ8L3RleHQ+CjxwYXRoIGQ9Ik0gLTMxIDU0IHYzNiBNIC0zNiA2MCBsNSAtNiA1IDYgTSAtMzYgODQgbDUgNiA1IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiM4ODQwMGIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjExIiB5PSI3OCIgZmlsbD0iIzg4NDAwYiIgZm9udC1zaXplPSIxNyIgPjMwcHg8L3RleHQ+Cjx0ZXh0IHg9IjAiIHk9IjIyNCIgZmlsbD0iIzE5MmQ0MiIgZm9udC1zaXplPSIxOCIgPuaeoOe3muOBruWkluWBtDwvdGV4dD4KPC9nPgo8L2c+PC9zdmc+" alt="左は黄色の枠線の内側に緑のpaddingが30px、右は枠線の外側にオレンジのmarginが30pxある。白い内容領域の大きさは同じ。" /></p>
+<p>左では、枠線が緑の余白まで囲んでいます。右では、枠線は白い内容領域だけを囲み、オレンジの余白はその外側にあります。ここでの色は、領域を見分けるためのものです。</p>
+<h2 id="背景色はどこまで付く">背景色はどこまで付く？</h2>
+<p>今度は、同じ2つの箱に赤い背景色を指定します。緑の矢印と数値は、内側の余白を測るための目印です。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpsYW5nPSJqYSIgd2lkdGg9IjY3MiIgaGVpZ2h0PSIzNzIiIHZpZXdCb3g9IjAgMCA0NDggMjQ4IiByb2xlPSJpbWciPjx0aXRsZT7og4zmma/oibLjgYzku5jjgY/nr4Tlm7I8L3RpdGxlPjxkZXNjPuWQjOOBmOWGheWuuemgmOWfn+OBp+OAgeW3puOBr3BhZGRpbmfjgaDjgZHjgpIzMHB444CB5Y+z44GvbWFyZ2lu44Gg44GR44KSMzBweOOBq+ioreWumuOAgui1pOOBhOiDjOaZr+OBjOS7mOOBj+OBruOBr+WGheWuuemgmOWfn+OBqHBhZGRpbmfjgII8L2Rlc2M+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0NDgiIGhlaWdodD0iMjQ4IiBmaWxsPSIjZjNmNmY5IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgcng9IjE0Ii8+CjxnIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIEpQLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgo8ZyBpZD0icGFkZGluZy1leGFtcGxlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTYgMCkiPgo8dGV4dCB4PSIwIiB5PSIzMiIgZmlsbD0iIzE5MmQ0MiIgZm9udC1zaXplPSIxOCIgPnBhZGRpbmc6IDMwcHg8L3RleHQ+CjxyZWN0IHg9Ii05NiIgeT0iNTEiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTM4IiBmaWxsPSIjMjkzYjUyIiBzdHJva2U9IiMzMzQ2NWEiIHN0cm9rZS13aWR0aD0iMS4zIiAvPgo8cmVjdCB4PSItOTAiIHk9IjU3IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjEyNiIgZmlsbD0iI2JhMzAzZCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIC8+CjxyZWN0IHg9Ii00OCIgeT0iOTkiIHdpZHRoPSI5NiIgaGVpZ2h0PSI0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+Cjx0ZXh0IHg9IjAiIHk9IjEyNiIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTYiID7jgZPjgpPjgavjgaHjga88L3RleHQ+CjxwYXRoIGQ9Ik0gLTMxIDYwIHYzNiBNIC0zNiA2NiBsNSAtNiA1IDYgTSAtMzYgOTAgbDUgNiA1IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0gLTMxIDYwIHYzNiBNIC0zNiA2NiBsNSAtNiA1IDYgTSAtMzYgOTAgbDUgNiA1IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDU5M2QiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjExIiB5PSI4NCIgZmlsbD0iIzAwNTkzZCIgZm9udC1zaXplPSIxNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjMwcHg8L3RleHQ+Cjx0ZXh0IHg9IjAiIHk9IjIyNCIgZmlsbD0iIzE5MmQ0MiIgZm9udC1zaXplPSIxOCIgPuS9meeZveOBvuOBp+i1pOOBhDwvdGV4dD4KPC9nPgo8ZyBpZD0ibWFyZ2luLWV4YW1wbGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzMiAwKSI+Cjx0ZXh0IHg9IjAiIHk9IjMyIiBmaWxsPSIjMTkyZDQyIiBmb250LXNpemU9IjE4IiA+bWFyZ2luOiAzMHB4PC90ZXh0Pgo8cmVjdCB4PSItOTYiIHk9IjUxIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjEzOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNzE4MDk1IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+CjxyZWN0IHg9Ii01NCIgeT0iOTMiIHdpZHRoPSIxMDgiIGhlaWdodD0iNTQiIGZpbGw9IiMyOTNiNTIiIHN0cm9rZT0iIzMzNDY1YSIgc3Ryb2tlLXdpZHRoPSIxLjMiIC8+CjxyZWN0IHg9Ii00OCIgeT0iOTkiIHdpZHRoPSI5NiIgaGVpZ2h0PSI0MiIgZmlsbD0iI2JhMzAzZCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIC8+Cjx0ZXh0IHg9IjAiIHk9IjEyNiIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTYiID7jgZPjgpPjgavjgaHjga88L3RleHQ+CjxwYXRoIGQ9Ik0gLTMxIDU0IHYzNiBNIC0zNiA2MCBsNSAtNiA1IDYgTSAtMzYgODQgbDUgNiA1IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiM4ODQwMGIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjExIiB5PSI3OCIgZmlsbD0iIzg4NDAwYiIgZm9udC1zaXplPSIxNyIgPjMwcHg8L3RleHQ+Cjx0ZXh0IHg9IjAiIHk9IjIyNCIgZmlsbD0iIzE5MmQ0MiIgZm9udC1zaXplPSIxOCIgPuS9meeZveOBr+mAj+aYjjwvdGV4dD4KPC9nPgo8L2c+PC9zdmc+" alt="左はpaddingの30px分まで赤い背景が広がる。右はmarginの30px分には赤い背景が付かず、周囲の色が見える。" /></p>
+<ul>
+<li><strong>左の箱</strong>では、文字の周りの30pxにも赤い背景が付きます。標準の設定では、要素の背景は <code>padding</code> にも広がります。</li>
+<li><strong>右の箱</strong>では、枠線の外の30pxに周囲の色が見えます。<code>margin</code> には、その箱自身の背景色が付きません。</li>
+</ul>
+<h2 id="1つの箱に両方を指定する">1つの箱に両方を指定する</h2>
+<p>ここまでは、違いが見えるように余白を片方ずつ指定しました。今度は「こんにちは」と書かれた水色の箱に、外側は30px、内側は20pxの余白を作ります。</p>
+<pre class="html"><code>&lt;div class=&quot;box&quot;&gt;こんにちは&lt;/div&gt;</code></pre>
+<pre class="css"><code>.box {
+  margin: 30px;
+  padding: 20px;
+  border: 2px solid #f2ed20;
+  background-color: lightblue;
+}</code></pre>
+<p><code>margin</code> と <code>padding</code> に値を1つずつ指定すると、それぞれ上下左右の4方向に同じ値が適用されます。</p>
+<p>「こんにちは」の内容領域から外に向かってたどると、水色の余白が20px、その外に黄色の実線が2px、さらに外側に背景色の付かない余白が30pxあります。</p>
+<h2 id="余白を動かして比べよう">余白を動かして比べよう</h2>
+
+<p>デモでは、違いを見やすくするために内容領域の幅を100pxに固定しています。初期値と見比べながら、片方ずつ変えてみましょう。</p>
+<ol type="1">
+<li><strong><code>padding</code> を20pxから30pxにします。</strong> 左右に10pxずつ水色の部分が増え、枠線を含む幅は144pxから164pxになります。</li>
+<li><strong>「初期値に戻す」を押し、<code>margin</code> を30pxから40pxにします。</strong> 外側の余白が増えます。枠線を含む幅は144pxのままです。</li>
+</ol>
+<section id="demo" aria-label="余白の比較">
+<div class="tools">
+<div><label for="m">margin <output for="m" id="mv">30px</output></label><input type="range" id="m" min="0" max="40" value="30" aria-label="margin 外側の余白（px）"></div>
+<div><label for="p">padding <output for="p" id="pv">20px</output></label><input type="range" id="p" min="0" max="40" value="20" aria-label="padding 内側の余白（px）"></div>
+</div>
+<div class="bar"><small>調整範囲は各 0〜40px</small><button type="button" id="reset">初期値に戻す</button></div>
+<div class="examples">
+<div class="sample"><div class="heading">初期値 <b>幅 144px</b></div><div class="area"><div class="boundary"><div class="box"><span>こんにちは</span></div></div></div></div>
+<div class="sample"><div class="heading">変更後 <b id="width" aria-live="polite">幅 144px</b></div><div class="area"><div class="boundary"><div class="box" id="live"><span>こんにちは</span></div></div></div></div>
+</div>
+<p class="note">外の破線は余白を含む範囲、内の点線は内容領域です。幅は黄色の枠線までを測っています。</p>
+<pre><code>.box {
+  box-sizing: content-box;
+  width: 100px;
+  margin: <em id="cm">30px</em>;
+  padding: <em id="cp">20px</em>;
+  border: 2px solid #f2ed20;
+  background-color: lightblue;
+}</code></pre>
+</section>
+<script>
+const byId = id => document.getElementById(id);
+function render(){
+  for(const [key,prop] of [['m','margin'],['p','padding']]){
+    const cssValue = byId(key).valueAsNumber + 'px';
+    byId('live').style[prop] = cssValue;
+    byId(key+'v').value = byId('c'+key).textContent = cssValue;
+    byId(key).setAttribute('aria-valuetext',cssValue)
+  }
+  byId('width').textContent='幅 '+byId('live').offsetWidth+'px'
+}
+for(const key of ['m','p']) byId(key).addEventListener('input',render);
+byId('reset').onclick=()=>{ for(const key of ['m','p']) byId(key).value=byId(key).defaultValue;render() };
+render()
+</script>
+
+<h3 id="幅はどう計算する">幅はどう計算する？</h3>
+<p><code>box-sizing</code> は、CSSの <code>width</code> が箱のどこまでを表すかを決める設定です。</p>
+<p>デモの <code>content-box</code> では、<code>width</code> が内容領域の幅を表します。初期値で枠線まで含めた幅を求めるには、左右の余白と枠線を足します。</p>
+<p><strong>100px ＋ 20px × 2 ＋ 2px × 2 ＝ 144px</strong></p>
+<p>一方、<code>box-sizing: border-box</code> で <code>width: 144px</code> と指定すると、左右の <code>padding</code> と枠線も144pxに含まれます。この場合、<code>padding</code> を20pxから30pxに増やすと、内容領域の幅は100pxから80pxに縮まります。</p>
+<p>どちらの設定でも、<code>margin</code> は <code>width</code> に含まれません。</p>
+<h2 id="ここで覚えること">ここで覚えること</h2>
+<table>
+<thead>
+<tr class="header">
+<th>比較する点</th>
+<th>margin</th>
+<th>padding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>余白の位置</td>
+<td>枠線の外側</td>
+<td>枠線の内側</td>
+</tr>
+<tr class="even">
+<td>箱自身の背景色</td>
+<td>付かない</td>
+<td>標準では付く</td>
+</tr>
+<tr class="odd">
+<td>負の値</td>
+<td>使える</td>
+<td>使えない</td>
+</tr>
+<tr class="even">
+<td>マージン相殺</td>
+<td>起こる場合がある</td>
+<td>起こらない</td>
+</tr>
+</tbody>
+</table>
+<p>迷ったら、<strong>何と何を離したいか</strong>を考えましょう。箱と周囲の距離なら <code>margin</code>、枠線と内容の距離なら <code>padding</code> です。</p>
+<p>では、上下に並ぶ箱で、上の箱に <code>margin-bottom: 20px</code>、下の箱に <code>margin-top: 30px</code> を指定すると、間は50pxになるでしょうか。</p>
+<p>通常のブロック配置では、隣り合う上下の余白が1つにまとまり、この例では30pxになることがあります。この仕組みを、次の「兄弟要素のマージン相殺」で確認しましょう。</p>
+</main>
+</html>
