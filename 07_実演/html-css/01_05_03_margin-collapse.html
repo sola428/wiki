@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兄弟要素のマージン相殺｜上下の余白を試す</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#283b37;--deep:#245b49;--light:#e2f2e9;--blue:#305976;--orange:#78481f;--edge:#d5e0da;--paper:#fafaf7}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Yu Gothic Medium","Hiragino Sans",Meiryo,sans-serif;overflow-wrap:anywhere}
+main{max-width:1000px;padding:36px 28px 48px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3.8vw,34px);line-height:1.45;letter-spacing:.01em;margin:7px 0 10px}h2{font-size:22px;line-height:1.55}h3{font-size:18px}a{color:var(--deep);text-underline-offset:4px}
+.kicker{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;color:var(--deep);letter-spacing:.05em}
+.kicker:before{content:"";width:17px;height:17px;background:linear-gradient(#38617a 0 36%,transparent 36% 64%,#956036 64%);border-radius:3px}
+.lab{margin:26px 0 12px;background:white;border:1px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:0 6px 25px #263e3310;font-size:16px;text-align:left}
+.lab button,.lab input{font:inherit;cursor:pointer;color:inherit;min-width:0}
+.lab button{font-size:14px;line-height:1.35;background:#fff;font-weight:bold;border:1px solid #84978d;border-radius:9px;min-height:42px;padding:8px 13px}
+.lab button[aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep)}
+.lab button:hover:not([aria-pressed=true]){background:#eff6f1}
+:focus-visible{outline:3px solid #2b6287;outline-offset:3px}
+.lab .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding:16px 24px}
+.lab .top strong{font-size:15px;margin-right:6px}
+.lab #reset{margin-left:auto;border:0;color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.lab .grid{display:grid;grid-template-columns:42% 58%}
+.lab .controls{padding:24px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.lab label{display:flex;justify-content:space-between;align-items:center;line-height:1.45;font-weight:bold}
+.lab label span{font-size:15px}
+.lab label small{display:block;font:14px/1.55 Consolas,monospace}
+.lab label b{font:700 23px/1.2 Consolas,monospace}
+.lab .a{color:var(--blue);accent-color:#38617a}
+.lab .b{color:var(--orange);accent-color:#87552b}
+.lab input[type=range]{width:100%;height:26px;margin:6px 0 0;display:block}
+.lab .scale{font:13px/1.2 Consolas,monospace;display:flex;justify-content:space-between;color:#50655d}
+.lab .result{padding:21px 24px;background:#f4f8f5;border-left:1px solid var(--edge)}
+.lab .measure{display:flex;justify-content:space-between;align-items:center;gap:6px;line-height:1.3}
+.lab output{font:bold 34px/1.2 Consolas,monospace;color:var(--deep)}
+.lab .plot{display:grid;align-content:start;min-height:244px;margin:10px 0;padding:14px 12px;background:radial-gradient(#c7d8cc 0.85px,transparent 1px) 0 0/12px 12px}
+.lab .parent{display:block;position:relative;min-width:0;flex-direction:column;grid-template-columns:1fr;gap:0}
+.lab .child-a,.lab .child-b{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;line-height:1;font-weight:bold}
+.lab .child-a{background:#e6f1f8;border:2px solid #38617a;border-radius:9px 9px 0 0;color:var(--blue);margin-bottom:40px}
+.lab .child-b{background:#fcebd9;border:2px solid #87552b;border-radius:0 0 9px 9px;color:var(--orange);margin-top:30px}
+.lab .gap{position:absolute;pointer-events:none;left:0;right:0;top:48px;height:40px;background:var(--light);display:grid;place-items:center;color:var(--deep);font:bold 15px/1 Consolas,monospace}
+.lab .gap:before{content:"";position:absolute;left:16px;top:0;bottom:0;width:11px;box-sizing:border-box;border-block:2px solid var(--deep);background:linear-gradient(var(--deep),var(--deep)) center/2px 100% no-repeat}
+.lab .gap.zero{display:none}
+.lab .hint{font-size:15px;line-height:1.65;min-height:3.3em}
+.lab .examples{border-top:1px solid var(--edge);padding:14px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lab .examples strong{font-size:14px;margin-right:7px}
+.lab .examples button{font:600 15px/1.1 Consolas,monospace}
+.lab details{padding:14px 24px 18px;border-top:1px solid var(--edge)}
+.lab summary,summary{color:var(--deep);cursor:pointer;font-weight:bold}
+pre{background:#edf4f0;padding:16px;border-radius:10px;overflow:auto;white-space:pre-wrap;line-height:1.6;color:#234c41}
+pre,code{font-family:Consolas,monospace}
+.lab pre{font-size:14px;margin:12px 0 0}
+.note{font-size:14px;color:#486056}
+@media(max-width:735px){
+main{padding:22px 16px 36px}.lab{margin:18px 0 12px;border-radius:14px}
+.lab .top{padding:9px 10px;gap:5px}.lab .top strong{display:none}
+.lab button{padding:6px 9px;min-height:39px;font-size:13px}
+.lab #reset{padding-inline:4px}
+.lab .grid{display:flex;flex-direction:column}.lab .controls{padding:14px 16px;gap:14px}
+.lab label span{font-size:14px}.lab label small{display:inline;margin-left:6px;font-size:12px}.lab label b{font-size:19px}
+.lab .scale{display:none}.lab input[type=range]{margin-top:0;height:28px}
+.lab .result{padding:12px 16px;border-left:0;border-top:1px solid var(--edge)}.lab output{font-size:26px}
+.lab .plot{margin:5px 0;min-height:180px;padding:12px 4px}.lab .child-a,.lab .child-b{font-size:14px}
+.lab .hint{font-size:14px;min-height:3.3em}.lab .examples{gap:6px;padding:12px 14px}.lab .examples strong{width:100%}.lab .examples button{font-size:14px;flex:1 1 48px;padding:5px 1px;white-space:nowrap}
+.lab details{padding:12px 14px}.lab pre{font-size:13px}
+}
+@media(max-width:370px){.lab .top{gap:3px}.lab .top button{font-size:12px;padding-inline:5px}.lab .examples button{flex-basis:66px}.lab label small{display:block;margin-left:0}}</style></head>
+<body><main><div class="kicker">HTML・CSS　/　導入 5–3</div>
+<h1>兄弟要素のマージン相殺</h1>
+<p>下の箱の margin-top を30px → 40px → 45pxと変えてみましょう。いつ下の箱が動きますか？</p>
+<section id="demo" class="lab" aria-label="上下の余白を試す">
+<div class="top" role="group" aria-label="並べ方">
+<strong>並べ方</strong>
+<button type="button" data-mode="block" aria-pressed="true">通常のブロック</button>
+<button type="button" data-mode="flex" aria-pressed="false">縦のFlex</button>
+<button type="button" data-mode="grid" aria-pressed="false">Grid</button>
+<button type="button" id="reset">リセット</button></div>
+<div class="grid">
+<div class="controls">
+<div class="a"><label for="bottom"><span>上の箱の下側<small>margin-bottom</small></span><b id="av">40px</b></label>
+<input id="bottom" type="range" min="0" max="60" step="5" value="40"><div class="scale" aria-hidden="true"><span>0</span><span>30</span><span>60px</span></div></div>
+<div class="b"><label for="top"><span>下の箱の上側<small>margin-top</small></span><b id="bv">30px</b></label>
+<input id="top" type="range" min="0" max="60" step="5" value="30"><div class="scale" aria-hidden="true"><span>0</span><span>30</span><span>60px</span></div></div>
+</div>
+<div class="result">
+<div class="measure"><strong>実際の間隔</strong><output for="bottom top" aria-label="実測した間隔" id="value">40px</output></div>
+<div class="plot"><div class="parent"><div class="child-a">上の要素<span id="aa">下に 40px</span></div>
+<div class="child-b">下の要素<span id="bb">上に 30px</span></div>
+<div class="gap" aria-hidden="true">40px</div></div></div>
+<p id="hint" class="hint" aria-live="polite"></p></div>
+</div>
+<div class="examples" role="group" aria-label="指定値の組み合わせ">
+<strong>例を選ぶ（上の箱 / 下の箱）</strong>
+<button data-pair="40,30">40/30</button><button data-pair="20,50">20/50</button><button data-pair="30,30">30/30</button><button data-pair="0,40">0/40</button><button data-pair="20,30">20/30</button>
+</div>
+<details><summary>今の配置と余白のCSSを見る</summary><pre id="css"></pre></details>
+</section>
+<p class="note">数値はブラウザが描いた2つの枠線の間を測ったものです。薄緑は間隔を示す補助表示です。</p>
+<p class="note">同じ値で「縦のFlex」や「Grid」に切り替え、通常のブロック配置と比べてみましょう。</p>
+<noscript>値を変更するにはJavaScriptを有効にしてください。</noscript>
+</main><script>(()=>{
+const $=s=>document.querySelector('#demo '+s);
+const a=$('#bottom'),b=$('#top'),upper=$('.child-a'),lower=$('.child-b'),parent=$('.parent'),space=$('.gap');
+const modes=[...document.querySelectorAll('#demo [data-mode]')],pairs=[...document.querySelectorAll('#demo [data-pair]')];
+let mode='block';
+function render(){
+ const x=Number(a.value),y=Number(b.value),u=x+'px',v=y+'px';
+ parent.style.display=mode;
+ upper.style.marginBottom=u; lower.style.marginTop=v;
+ $('#av').textContent=u;$('#bv').textContent=v;
+ $('#aa').textContent='下に '+u;$('#bb').textContent='上に '+v;
+ a.setAttribute('aria-valuetext',u);b.setAttribute('aria-valuetext',v);
+ const r=upper.getBoundingClientRect(),s=lower.getBoundingClientRect();
+ const gap=Math.round(s.top-r.bottom),g=gap+'px';
+ space.style.top=(r.bottom-parent.getBoundingClientRect().top)+'px';
+ space.style.height=g;space.classList.toggle('zero',gap===0);
+ space.textContent=gap>=20?g:'';
+ $('#value').textContent=g;
+ $('#hint').textContent=mode==='block'?
+ (x===y?(x===0?'両方とも0px。2つの枠線が接します。':'同じ値が相殺するので、間隔は1つ分の'+g+'です。'):
+ '上下の余白が相殺します。'+(x>y?'上の箱の下側':'下の箱の上側')+'の方が大きく、間隔は'+g+'です。'):
+ (mode==='flex'?'Flex':'Grid')+'アイテムどうしは相殺しません。'+u+' ＋ '+v+' ＝ '+g+' です。';
+ modes.forEach(e=>e.setAttribute('aria-pressed',String(mode===e.dataset.mode)));
+ pairs.forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.pair===x+','+y)));
+ const layout=mode==='flex'?'  display: flex;\n  flex-direction: column;':mode==='grid'?'  display: grid;\n  grid-template-columns: 1fr;':'  display: block;';
+ $('#css').textContent='.parent {\n'+layout+'\n}\n.child-a { margin-bottom: '+u+'; }\n.child-b { margin-top: '+v+'; }';
+}
+function pair(m,n){a.value=m;b.value=n;render()}
+a.oninput=b.oninput=render;
+modes.forEach(e=>e.onclick=()=>{mode=e.dataset.mode;render()});
+pairs.forEach(e=>e.onclick=()=>pair(...e.dataset.pair.split(',')));
+$('#reset').onclick=()=>{mode='block';pair(40,30)};
+window.addEventListener('resize',render);render()
+})();</script></body></html>

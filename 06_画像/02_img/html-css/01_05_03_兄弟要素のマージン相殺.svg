@@ -1,21 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="410" viewBox="0 0 340 205" role="img" aria-labelledby="svgTitle svgDesc" style="max-width:100%;height:auto">
-  <title id="svgTitle">兄弟要素の正の上下marginが相殺した間隔</title>
-  <desc id="svgDesc">通常フローの兄弟ブロック要素で、隣接する上下marginが相殺する条件を満たす例。上の要素のmargin-bottom: 40pxと下の要素のmargin-top: 30pxは足し合わせず、大きい方の40pxが実際の間隔になる。オレンジは相殺するmarginの範囲を示す説明用の色で、要素の背景色ではない。箱の色付き外枠は要素を識別する補助表示。</desc>
-  <rect width="340" height="205" fill="#ffffff"/>
-  <rect x="65" y="12" width="210" height="55" fill="#f8cfd6" stroke="#c93030" stroke-width="2"/>
-  <text x="170" y="44" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#c93030">上の要素</text>
-
-  <!-- 上の要素のmargin-bottom:40px（説明用着色） -->
-  <rect x="65" y="67" width="210" height="40" fill="#f9cc9d"/>
-  <!-- 下の要素のmargin-top:30px（重なる部分を説明用着色） -->
-  <rect x="65" y="77" width="210" height="30" fill="#f9cc9d"/>
-
-      <text x="38" y="91" text-anchor="end" font-family="sans-serif" font-size="12" fill="#c93030">40px</text>
-
-      <text x="299" y="96" font-family="sans-serif" font-size="12" fill="#315fa0">30px</text>
-
-  <rect x="65" y="107" width="210" height="55" fill="#cfe4ff" stroke="#315fa0" stroke-width="2"/>
-  <text x="170" y="139" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#315fa0">下の要素</text>
-  <text x="170" y="189" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="600" fill="#222222" style="fill: #000000">実際の間隔：40px</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="429" viewBox="0 0 400 260" role="img" aria-labelledby="title desc">
+<title id="title">兄弟要素の間隔は40px</title>
+<desc id="desc">上の要素は下に40px、下の要素は上に30pxを指定。左の矢印は上から下へ40px、右の矢印は下から上へ30pxを示す。両方が収まる間隔は40px。薄い背景と矢印は説明用。</desc>
+<rect width="400" height="260" rx="14" fill="#FAFAF7"/>
+<g font-family="'Yu Gothic Medium', 'Hiragino Sans', Meiryo, sans-serif" text-anchor="middle" fill="#283B37">
+<rect x="16" y="82" width="368" height="96" fill="#E2F2E9"/>
+<rect x="17" y="13" width="366" height="68" rx="7" fill="#E6F1F8" stroke="#38617A" stroke-width="2"/>
+<rect x="17" y="179" width="366" height="68" rx="7" fill="#FCEBD9" stroke="#87552B" stroke-width="2"/>
+<g font-size="17" font-weight="bold"><text x="200" y="40">上の要素</text><text x="200" y="205">下の要素</text></g>
+<g font-family="Consolas,monospace" font-size="17"><text x="200" y="64" fill="#305976">margin-bottom: 40px</text><text x="200" y="229" fill="#764620">margin-top: 30px</text></g>
+<path d="M40 82V169" fill="none" stroke="#38617A" stroke-width="3"/>
+<path d="M33 165L40 178L47 165Z" fill="#38617A"/>
+<path d="M360 178V115" fill="none" stroke="#87552B" stroke-width="3"/>
+<path d="M353 119L360 106L367 119Z" fill="#87552B"/>
+<path d="M331 106H375" stroke="#87552B" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g font-weight="bold" font-size="18"><text x="83" y="136" fill="#305976">40px</text><text x="317" y="148" fill="#764620">30px</text></g>
+<text x="200" y="114" font-size="16" font-weight="bold">実際の間隔</text>
+<text x="200" y="155" fill="#215743" font-size="32" font-weight="bold">40px</text>
+</g></svg>
