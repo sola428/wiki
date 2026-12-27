@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>親子の上マージンを比べる｜導入 5章4節</title>
+<style>*{box-sizing:border-box}html{background:#fafaf7;color:#283b37;font:16px/1.9 "Yu Gothic Medium","Meiryo",sans-serif;line-break:strict;overflow-wrap:anywhere;scroll-padding-top:16px}body{margin:0}main{max-width:854px;margin:auto;padding:32px 28px 70px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:2px solid #28624f;color:#28624f;font-size:.88rem;font-weight:bold}nav{display:flex;gap:16px}a{color:#235944;text-decoration-thickness:1px;text-underline-offset:.25em;font-weight:bold}h1,h2,h3{font-weight:700;line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.55rem,4vw,2.18rem);margin:30px 0 18px;letter-spacing:.025em}h2{margin:48px 0 18px;border-top:1px solid #bacbc3;padding-top:22px;font-size:1.35rem}h3{font-size:1.1rem;margin:22px 0 10px}p{margin:14px 0}strong{color:#20503e;background:linear-gradient(transparent 68%,#d6ecdf 68%)}code,pre{font: .94em/1.65 Consolas,monospace}code{background:#eaf0ed;padding:2px 4px;border-radius:4px}pre{background:#f0f4f2;border-left:3px solid #608778;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}pre code{background:none;padding:0;font-size:inherit}table{border-collapse:collapse;width:100%;margin:20px 0;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #bdcec6;padding:8px 12px}th{background:#e2f2e9;text-align:left}td{background:white}img{display:block;margin:auto;max-width:100%;height:auto}.pair,.choices,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair p{margin:0}.pair{margin:22px 0}.solo,.pair p{padding:8px;border:1px solid #cedad4;border-radius:12px;background:#fff}.solo{max-width:380px;margin:20px auto}.panel{padding:22px;border-radius:16px;border:1px solid #bfcec7;background:#fff;margin:18px 0}.panel h3{margin:0 0 10px}.tag,.sub{font-size:.88rem;color:#425f55}.tag{letter-spacing:.04em;font-weight:bold}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,input{font:inherit;accent-color:#28624f;cursor:pointer}button{line-height:1.5;color:#245341;background:white;border:1px solid #55766b;padding:9px 14px;min-height:44px;border-radius:9px;font-weight:bold}button:hover{background:#eff7f2}button[aria-pressed=true],button.go{color:white;background:#28624f}button:disabled{background:#e4ebe7;color:#586960;border-color:#a9b9b2;cursor:default}:focus-visible{outline:3px solid #37657a;outline-offset:3px}label{display:block;font-weight:bold}output{float:right;color:#215842}input[type=range]{width:100%;height:28px;margin:4px 0 0}.scene{background:#fafaf7;border:1px solid #bdcec6;border-radius:12px;padding:12px;min-width:0}.scene b{display:block;margin-bottom:8px}.stage{position:relative;display:flow-root;min-height:178px;background:#fcebd9;text-align:center;color:#283b37;font-weight:bold;font-size:14px}.prior{height:32px;line-height:32px;background:#e6f1f8;box-shadow:inset 0 0 0 1px #516d79}.parent{background:#e2f2e9;position:relative;outline:1.5px solid #28624f;outline-offset:-1.5px;padding-bottom:32px}.parent span{position:absolute;bottom:2px;left:0;right:0}.child{margin-inline:8%;height:38px;line-height:38px;outline:1.5px solid #28624f;outline-offset:-1.5px;background:white}.gap{position:absolute;top:32px;left:0;right:0;display:grid;place-content:center;font:700 14px/1.1 Consolas,monospace}.space{background:#fafaf7;position:absolute;bottom:0;left:0;right:0}.read{font-size:.93rem;font-weight:bold;line-height:1.6;margin-top:8px}.scene .sub{display:block;line-height:1.6}.cue{padding:12px 16px;background:#e6f1f8;border-radius:9px;margin:14px 0}.choices{gap:10px;margin:16px 0}.choices button{text-align:left;display:flex;align-items:center;gap:12px;font-size:.96rem}.choices i{font:700 1rem/1.5 Consolas,monospace}.answer{padding:16px;background:#e2f2e9;border-radius:10px;margin:14px 0}.again{background:#fcebd9}.answer p{margin:4px 0}.answer ul{margin:8px 0 0;padding-left:1.4em}.blank{border:1px dashed #789086;text-align:center;border-radius:10px;display:grid;place-content:center;padding:14px}.question{font-size:1.08rem;font-weight:bold;line-height:1.7;margin:16px 0 8px}.condition{display:flex;gap:8px;align-items:center;font-weight:bold;flex-wrap:wrap;font-size:.94rem}.outer{background:#e2f2e9;padding:8px 12px;border:1px solid #527468}.inner{display:inline-block;background:white;border:1px solid #527468;padding:3px 8px;margin-left:10px}.prev{background:#e6f1f8;border:1px solid #516d79;padding:6px 12px}.preview{margin:14px 0}.preview:empty{display:none}.preview .scene:only-child{grid-column:1/-1}.preview .stage{min-height:178px}.steps{margin-bottom:14px}.steps button{flex:1}.notes{margin-bottom:12px}.notes summary{cursor:pointer;color:#28624f;font-weight:bold}.notes p{font-size:.93rem}.choices button[aria-pressed=true] i::after{content:" ◀"}[hidden]{display:none!important}
+@media(max-width:700px){main{padding:18px 15px 45px}.pair,.choices,.two{grid-template-columns:minmax(0,1fr);gap:12px}.pair p{max-width:380px;margin:auto}.panel{padding:14px}.choices{gap:8px}.scene{padding:10px}td,th{padding:7px 5px;font-size:.9rem}h2{font-size:1.18rem;margin-top:34px}pre{font-size:.84rem;padding:10px}button{padding:8px 11px}.steps button{font-size:.92rem}.stage{min-height:178px}.bar{gap:8px}.pair p{width:100%}ul{padding-left:1.3em}} .preview .sub em{font-style:normal;font-weight:bold;font-size:1.04rem;background:#e6f1f8;padding:1px 4px;border-bottom:2px solid #28624f;color:#283b37;white-space:nowrap}.markInner{position:absolute;top:1px;left:8%;width:84%;background:#fcebd9;display:grid;place-items:center;font:700 14px/1 Consolas,monospace}.answer b{display:block}.answer b span{white-space:nowrap}</style></head><body>
+<main><header><span>導入　／　HTML・CSS　　5章 4節</span></header>
+<h1>親子の上マージンを比べる</h1><p>普通のブロック配置で、親と最初の子の上マージンが相殺する例です。親の上側に枠線やパディングはなく、子の前に文字もありません。前の要素のマージンは0です。</p><div class="panel" id="demo">
+<div class="row"><h3>親と子の上マージンを変えて試す</h3><button id="back">初期値に戻す</button></div>
+<p class="sub">0〜60pxまで、10pxずつ変更できます。まず子を40pxのままにして、親を動かしてみましょう。</p>
+<div class="two">
+<label>親の margin-top <output id="pv" for="p"></output><input id="p" type="range" min="0" max="60" step="10" value="0"></label>
+<label>子の margin-top <output id="cv" for="c"></output><input id="c" type="range" min="0" max="60" step="10" value="40"></label>
+</div>
+<pre id="code"></pre>
+<div class="two" id="scenes"></div>
+<div id="change" class="cue" aria-live="polite"></div>
+<div class="sub">外側は前の要素の下端から親の上端まで、内側は親の上端から子の上端までの距離です。薄いオレンジは余白を示す色です。箱の輪郭は補助線です。</div>
+</div>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id);
+function scene(root,title,p,c,pred){
+const box=document.createElement('div');box.className='scene';
+box.innerHTML='<b>'+title+'</b><div class="stage"><div class="prior">前の要素</div><div class="parent"><div class="child">子</div><span>親</span></div><div class="gap"></div><div class="space"></div></div><div class="read"></div><span class="sub"></span>';
+root.append(box);
+const get=s=>box.querySelector('.'+s),parent=get('parent'),child=get('child'),rect=n=>get(n).getBoundingClientRect();
+if(pred){
+parent.style.marginTop=pred[0]+'px';
+parent.style.paddingTop=pred[1]+'px';
+if(pred[1]){
+const mark=document.createElement('div');mark.className='markInner';mark.style.height=(pred[1]-2)+'px';mark.textContent=pred[1]+'px';parent.append(mark);
+}
+}else{
+parent.style.marginTop=p+'px';child.style.marginTop=c+'px';
+}
+const outer=Math.round(rect('parent').top-rect('prior').bottom),inner=Math.round(rect('child').top-rect('parent').top);
+const gap=get('gap');gap.style.height=outer+'px';if(outer>=20)gap.textContent=outer+'px';
+get('space').style.top=(rect('parent').bottom-rect('stage').top)+'px';
+get('read').textContent='外側 '+outer+'px ／ 内側 '+inner+'px';
+get('sub').textContent=(pred?'予想した指定値':'CSSの指定値')+'　親 '+p+'px・子 '+c+'px';
+box.dataset.out=outer;box.dataset.inside=inner;
+return outer;
+}
+function demo(){
+const p=Number(el('p').value),c=Number(el('c').value);
+el('pv').textContent=p+'px';el('cv').textContent=c+'px';
+el('code').textContent='.parent { margin-top: '+(p?p+'px':'0')+'; }\n.child  { margin-top: '+(c?c+'px':'0')+'; }';
+const root=el('scenes');root.replaceChildren();
+const first=scene(root,'初期値での実測',0,40);
+const now=scene(root,'現在の実測',p,c);
+const diff=now-first;
+el('change').textContent='親の上の余白は'+now+'pxです。'+(diff===0?'親と子の位置は初期状態と同じです。':'初期状態から親と子が一緒に'+Math.abs(diff)+'px'+(diff>0?'下がりました。':'上がりました。'))+' 親と子の上端はそろっています。';
+}
+for(const id of ['p','c'])el(id).oninput=demo;
+el('back').onclick=()=>{el('p').value=0;el('c').value=40;demo()};demo();
+</script></body></html>

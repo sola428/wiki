@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="254" viewBox="0 0 360 254" role="img" aria-labelledby="title desc" style="max-width:100%;height:auto">
+<title id="title">実際の配置　親と子の上端がそろう</title>
+<desc id="desc">親の上マージンは20px、子は40px。相殺して親の上に40px空く。親と子の上端の差は0px。 輪郭は説明用の補助線。</desc>
+<rect width="360" height="254" rx="12" fill="#FAFAF7"/>
+<g font-family="'Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="600" fill="#283B37" text-anchor="middle">
+<text x="180" y="24" font-size="17" font-weight="700">実際の配置　親と子の上端がそろう</text>
+<text x="180" y="46" fill="#3E5C54">margin-top　親 20px ／ 子 40px</text>
+<rect x="16" y="60" width="236" height="32" fill="#E6F1F8" stroke="#516D79" stroke-width="1.5"/>
+<text x="134" y="82">前の要素</text>
+<rect x="16" y="132" width="236" height="76" fill="#E2F2E9" stroke="#28624F" stroke-width="1.7"/>
+<rect x="16" y="93" width="236" height="38" fill="#FCEBD9"/>
+<rect x="36" y="132" width="196" height="40" fill="#FFFFFF" stroke="#28624F" stroke-width="1.7"/>
+<text x="134" y="158">子</text>
+<text x="134" y="196">親</text>
+<g fill="none" stroke="#405B54" stroke-width="1.5">
+<path d="M252 92H279 M232 132H279" stroke-dasharray="4 3"/>
+<path d="M272 93V131 M267 99L272 93L277 99 M267 125L272 131L277 125"/>
+</g>
+<text x="314" y="118" font-size="16" font-weight="700">40px</text>
+<text x="134" y="118">親の外側</text>
+<text x="180" y="237" font-size="16">親の外側 40px　／　内側 0px</text>
+</g>
+</svg>
