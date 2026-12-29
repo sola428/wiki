@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="354" viewBox="0 0 360 354" role="img" aria-labelledby="t d" style="max-width:100%;height:auto">
+<title id="t">上に何もないときの上マージン</title>
+<desc id="d">前の要素から親まで40px、親から子まで0px。前の要素から子まで40px。親の上マージン20pxと子の上マージン40pxは相殺する。輪郭は位置の目印。</desc>
+<rect width="360" height="354" fill="#fafaf7" rx="12"/>
+<g font-family="'Yu Gothic',Meiryo,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#283b37">
+<text x="16" y="29" text-anchor="start" font-size="17" font-weight="700">上に何もない</text>
+<rect x="244" y="7" width="102" height="30" rx="15" fill="#e2f2e9"/>
+<text x="295" y="28">相殺する</text>
+<rect x="16" y="50" width="232" height="36" fill="#e6f1f8" stroke="#516d79" stroke-width="1.5"/>
+<text x="132" y="74">前の要素</text>
+<rect x="16" y="87" width="232" height="59" fill="#fcebd9"/>
+<text x="132" y="121">相殺後の余白 40px</text>
+<rect x="16" y="146" width="232" height="149" fill="white" stroke="#51635f" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+
+<rect x="29" y="146" width="206" height="38" fill="#fff" stroke="#28624f" stroke-width="1.7"/>
+<text x="132" y="171" font-size="16">子</text>
+<text x="132" y="284" font-size="16">親</text>
+<g fill="none" stroke="#28624f" stroke-width="1.6">
+<path d="M248 86H275 M235 146H275" stroke-dasharray="4 3"/>
+<path d="M268 87V145 M263 94L268 87L273 94 M263 138L268 145L273 138"/>
+</g>
+<text x="312" y="110" font-size="14">前 → 子</text>
+<text x="312" y="132" font-size="17" font-weight="700">40px</text>
+<text x="180" y="330" font-size="16">前 → 親　40px　／　親 → 子　0px</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>親の上側とマージン相殺｜導入 5章5節</title>
+<style>*{box-sizing:border-box}html{background:#fafaf7;color:#283b37;font:16px/1.9 "Yu Gothic Medium","Meiryo",sans-serif;line-break:strict;overflow-wrap:anywhere;scroll-padding-top:16px}body{margin:0}main{max-width:854px;margin:auto;padding:32px 28px 70px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:2px solid #28624f;color:#28624f;font-size:.88rem;font-weight:bold}nav{display:flex;gap:16px}a{color:#235944;text-decoration-thickness:1px;text-underline-offset:.25em;font-weight:bold}h1,h2,h3{font-weight:700;line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.55rem,4vw,2.18rem);margin:30px 0 18px;letter-spacing:.025em}h2{margin:48px 0 18px;border-top:1px solid #bacbc3;padding-top:22px;font-size:1.35rem}h3{font-size:1.1rem;margin:22px 0 10px}p{margin:14px 0}strong{color:#20503e;background:linear-gradient(transparent 68%,#d6ecdf 68%)}code,pre{font: .94em/1.65 Consolas,monospace}code{background:#eaf0ed;padding:2px 4px;border-radius:4px}pre{background:#f0f4f2;border-left:3px solid #608778;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}pre code{background:none;padding:0;font-size:inherit}table{border-collapse:collapse;width:100%;margin:20px 0;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #bdcec6;padding:8px 12px}th{background:#e2f2e9;text-align:left}td{background:white}img{display:block;margin:auto;max-width:100%;height:auto}.pair,.choices,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair p{margin:0}.pair{margin:22px 0}.solo,.pair p{padding:8px;border:1px solid #cedad4;border-radius:12px;background:#fff}.solo{max-width:380px;margin:20px auto}.panel{padding:22px;border-radius:16px;border:1px solid #bfcec7;background:#fff;margin:18px 0}.panel h3{margin:0 0 10px}.tag,.sub{font-size:.88rem;color:#425f55}.tag{letter-spacing:.04em;font-weight:bold}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,input{font:inherit;accent-color:#28624f;cursor:pointer}button{line-height:1.5;color:#245341;background:white;border:1px solid #55766b;padding:9px 14px;min-height:44px;border-radius:9px;font-weight:bold}button:hover{background:#eff7f2}button[aria-pressed=true],button.go{color:white;background:#28624f}button:disabled{background:#e4ebe7;color:#586960;border-color:#a9b9b2;cursor:default}:focus-visible{outline:3px solid #37657a;outline-offset:3px}label{display:block;font-weight:bold}output{float:right;color:#215842}input[type=range]{width:100%;height:28px;margin:4px 0 0}.scene{background:#fafaf7;border:1px solid #bdcec6;border-radius:12px;padding:12px;min-width:0}.scene b{display:block;margin-bottom:8px}.stage{position:relative;display:flow-root;min-height:178px;background:#fcebd9;text-align:center;color:#283b37;font-weight:bold;font-size:14px}.prior{height:32px;line-height:32px;background:#e6f1f8;box-shadow:inset 0 0 0 1px #516d79}.parent{background:#e2f2e9;position:relative;outline:1.5px solid #28624f;outline-offset:-1.5px;padding-bottom:32px}.parent span{position:absolute;bottom:2px;left:0;right:0}.child{margin-inline:8%;height:38px;line-height:38px;outline:1.5px solid #28624f;outline-offset:-1.5px;background:white}.gap{position:absolute;top:32px;left:0;right:0;display:grid;place-content:center;font:700 14px/1.1 Consolas,monospace}.space{background:#fafaf7;position:absolute;bottom:0;left:0;right:0}.read{font-size:.93rem;font-weight:bold;line-height:1.6;margin-top:8px}.scene .sub{display:block;line-height:1.6}.cue{padding:12px 16px;background:#e6f1f8;border-radius:9px;margin:14px 0}.choices{gap:10px;margin:16px 0}.choices button{text-align:left;display:flex;align-items:center;gap:12px;font-size:.96rem}.choices i{font:700 1rem/1.5 Consolas,monospace}.answer{padding:16px;background:#e2f2e9;border-radius:10px;margin:14px 0}.again{background:#fcebd9}.answer p{margin:4px 0}.answer ul{margin:8px 0 0;padding-left:1.4em}.blank{border:1px dashed #789086;text-align:center;border-radius:10px;display:grid;place-content:center;padding:14px}.question{font-size:1.08rem;font-weight:bold;line-height:1.7;margin:16px 0 8px}.condition{display:flex;gap:8px;align-items:center;font-weight:bold;flex-wrap:wrap;font-size:.94rem}.outer{background:#e2f2e9;padding:8px 12px;border:1px solid #527468}.inner{display:inline-block;background:white;border:1px solid #527468;padding:3px 8px;margin-left:10px}.prev{background:#e6f1f8;border:1px solid #516d79;padding:6px 12px}.preview{margin:14px 0}.preview:empty{display:none}.preview .scene:only-child{grid-column:1/-1}.preview .stage{min-height:178px}.steps{margin-bottom:14px}.steps button{flex:1}.notes{margin-bottom:12px}.notes summary{cursor:pointer;color:#28624f;font-weight:bold}.notes p{font-size:.93rem}[hidden]{display:none!important}
+@media(max-width:700px){main{padding:18px 15px 45px}.pair,.choices,.two{grid-template-columns:minmax(0,1fr);gap:12px}.pair p{max-width:380px;margin:auto}.panel{padding:14px}.choices{gap:8px}.scene{padding:10px}td,th{padding:7px 5px;font-size:.9rem}h2{font-size:1.18rem;margin-top:34px}pre{font-size:.84rem;padding:10px}button{padding:8px 11px}.steps button{font-size:.92rem}.stage{min-height:178px}.bar{gap:8px}.pair p{width:100%}ul{padding-left:1.3em}}
+h1{font-size:clamp(1.4rem,3vw,1.86rem)}.solo{max-width:382px}#mode button{flex:auto}#adjust{margin:12px 0 0}#adjust span{font-size:.93rem}#adjust output{padding-left:12px} .stage{min-height:0;height:216px;background:#fafaf7;isolation:isolate}.parent{position:relative;background:white;outline:none;padding-bottom:30px;box-shadow:none}.parent:after{content:"";position:absolute;inset:0;outline:1px dashed #496257;outline-offset:-1px;pointer-events:none}.parent span{bottom:0;line-height:30px}.child{position:relative;z-index:2;margin-inline:6%;height:34px;line-height:34px}.prior{height:34px;line-height:34px}.tint{display:grid;place-items:center;background:#fcebd9;position:absolute;pointer-events:none;line-height:1.2;font-size:13px;white-space:nowrap;font-weight:600;z-index:1}.tint.pad{background:#e2f2e9}.rule{position:absolute;left:0;right:0;box-shadow:0 0 0 1px #685e30;pointer-events:none;z-index:3}.nums{display:grid;gap:3px;font-size:.92rem;font-variant-numeric:tabular-nums;margin-top:10px}.nums>div{display:flex;justify-content:space-between;padding:2px 8px}.nums>div:last-child{background:#e2f2e9;font-weight:bold}.nums b{margin:0}.choices button{font-weight:600;overflow-wrap:anywhere}#choices button[aria-pressed=true]{box-shadow:inset 0 0 0 3px white;outline:2px solid #28624f}.choices i{border:1px solid currentColor;min-width:24px;text-align:center;border-radius:5px}.choices button[aria-pressed=true] i{border-radius:50%;background:white;color:#28624f}.two .scene b{line-height:1.55}#status{margin-top:8px}.panel .sub:last-child{margin-bottom:0}.panel .row:last-child{margin-top:16px}.solo img{width:100%}.answer b{display:block}.answer b span{white-space:nowrap}.answer ul{font-size:.95rem}.preview .stage{min-height:0;height:170px}.scene .sub{font-size:.82rem;margin-top:6px}.promptpic{display:flex;gap:6px;align-items:center;font-size:.9rem;flex-wrap:wrap;margin-top:6px}.outer{padding:4px 8px}.inner{margin-left:5px}.prev{padding:5px 8px}.promptpic span{white-space:nowrap}#condition{padding:10px;font-size:.95rem}.preview .scene:only-child{grid-column:auto}.frame{background:#fff}.nums>div:last-child span{font-weight:bold}.scene .sub:empty{display:none}#view:empty{display:none}#view{margin:14px 0}#choices button span{min-width:0}#choices.code button span{font-family:Consolas,monospace;font-size:.92rem}#choices.code button{gap:8px}.row h3{margin-bottom:0}.sub{line-height:1.7}table td:first-child{font-weight:600}table th{white-space:nowrap}
+@media(max-width:700px){.panel{padding:12px}.stage{height:206px}.preview .stage{height:148px}.scene{padding:9px}.scene .nums>div{padding:0 4px}.scene .nums{font-size:.88rem;line-height:1.58;gap:2px}.scene b{font-size:.94rem}#mode button{padding:7px 8px}.panel .bar{gap:7px}.row h3{font-size:1rem}th,td{padding:8px 4px;font-size:.855rem}th{white-space:normal!important}#choices button{padding:10px 8px;font-size:.91rem;gap:8px}.choices{gap:10px}#quiz .steps button{padding:8px 4px}.solo{padding:3px}#condition{font-size:.88rem}.promptpic{font-size:.82rem}.question{font-size:1rem}#code{padding:10px 6px;font-size:.8rem}}
+.preview .stage{height:170px}.parent:after{z-index:2}.tint.pad{box-shadow:inset 0 0 0 1px #55776b}.stage .parent:after{z-index:2}.stage .child{z-index:3}.stage .rule{z-index:4}
+</style></head><body>
+<main id="top"><header><span>導入　／　HTML・CSS　　5章 5節</span></header>
+<h1>親の上側とマージン相殺</h1><p>通常のブロック配置で、前の要素のマージンは0です。親の中には最初の子が一つだけあり、指定したパディングや枠線のほかに相殺を妨げるものはありません。</p><section class="panel" id="demo">
+<div class="row"><h3>親の上側を変えてみよう</h3><button id="reset">初期値に戻す</button></div>
+<p class="sub">親の上マージンは20px、子は40pxに固定。上側の指定だけを切り替えます。</p>
+<div class="bar" id="mode" role="group" aria-label="親の上側"><button>なし</button><button>パディング</button><button>枠線</button></div>
+<label id="adjust" hidden><output for="thick" id="val"></output><span id="lab"></span><input type="range" id="thick" min="0" step="1" value="0"></label>
+<pre id="code"></pre>
+<div class="two" id="compare"></div>
+<div id="delta" class="cue" aria-live="polite"></div>
+<p class="sub">「前」は前の要素の下端、「親」と「子」はそれぞれの上端です。距離はブラウザで実測しています。色と輪郭は説明用で、黄色の線だけがCSSの枠線です。</p>
+</section>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id);
+const base={p:20,c:40,pad:0,line:0,bottom:0};
+function draw(root,title,options={},guess=null){
+ const {p,c,pad,line,bottom}={...base,...options};
+ const box=document.createElement('div');box.className='scene';
+ box.innerHTML='<b>'+title+'</b><div class="stage"><div class="prior">前の要素</div><div class="parent"><div class="child">子</div><span>親</span></div></div><div class="nums"></div><div class="sub"></div>';
+ root.append(box);
+ const pick=s=>box.querySelector('.'+s),parent=pick('parent'),child=pick('child'),stage=pick('stage');
+ if(guess){
+  parent.style.marginTop=(guess[1]-guess[0])+'px';
+  parent.style.paddingTop=guess[0]+'px';
+ }else{
+  parent.style.marginTop=p+'px';
+  parent.style.paddingTop=pad+'px';
+  if(line)parent.style.borderTop=line+'px solid #f2ed20';
+  if(bottom)parent.style.borderBottom=bottom+'px solid #f2ed20';
+  child.style.marginTop=c+'px';
+ }
+ const rect=s=>pick(s).getBoundingClientRect();
+ const start=rect('prior').bottom-rect('stage').top;
+ const a=Math.round(rect('parent').top-rect('prior').bottom);
+ const b=Math.round(rect('child').top-rect('parent').top);
+ const t=Math.round(rect('child').top-rect('prior').bottom);
+ function tint(y,h,label,kind='',edge=0){
+  if(h<=0)return;
+  let stripe=document.createElement('div');stripe.className=kind==='rule'?'rule':'tint '+kind;
+  Object.assign(stripe.style,{top:y+'px',height:h+'px',left:edge+'%',right:edge+'%'});
+  stripe.setAttribute('aria-hidden','true');
+  if(h>=19&&kind!=='rule')stripe.textContent=label+' '+h+'px';
+  stage.append(stripe);
+ }
+ tint(start,a,guess?'予想':(line||pad?'親のマージン':'相殺後'));
+ if(guess)tint(start+a,b,'予想','',6);
+ else{
+  tint(start+a,line,'','rule');
+  tint(start+a+line,pad,'パディング','pad');
+  tint(start+a+line+pad,b-line-pad,'子のマージン','',6);
+  tint(rect('parent').bottom-rect('stage').top-bottom,bottom,'','rule');
+ }
+ pick('nums').innerHTML=['前 → 親','親 → 子','前 → 子'].map((s,j)=>'<div><span>'+s+'</span><b>'+[a,b,t][j]+'px</b></div>').join('');
+ if(!guess)pick('sub').textContent='上パディング '+pad+'px ／ '+(bottom?'下枠線 '+bottom:'上枠線 '+line)+'px';
+ box.dataset.measures=[a,b,t].join(',');
+ return {a,b,t};
+}
+let mode=0;
+function update(){
+ const v=Number(el('thick').value),pad=mode===1?v:0,line=mode===2?v:0;
+ el('val').textContent=v+'px';
+ el('code').textContent='.parent {\n  margin-top: 20px;'+(mode===1?'\n  padding-top: '+pad+'px;':mode===2?'\n  border-top: '+line+'px solid #f2ed20;':'')+'\n}\n.child { margin-top: 40px; }';
+ const root=el('compare');root.replaceChildren();
+ const before=draw(root,'変更前　上に何もない');
+ const now=draw(root,'現在　'+(mode===1?'パディング '+pad+'px':mode===2?'枠線 '+line+'px':'上に何もない'),{pad,line});
+ el('delta').textContent=now.b===0?'上マージンは相殺します。親と子の上端はそろい、前の要素からどちらも'+now.t+'pxです。':'上マージンは相殺しません。変更前より親は'+(before.a-now.a)+'px上がり、子は'+(now.t-before.t)+'px下がります。前の要素から子までの距離は '+now.a+' + '+(pad||line)+' + 40 = '+now.t+'px です。';
+}
+function choose(i){
+ mode=i;
+ [...el('mode').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ el('adjust').hidden=!i;
+ el('thick').max=i===1?40:8;
+ el('thick').value=[0,30,2][i];
+ el('lab').textContent=i===1?'パディング（0〜40px）':'枠線の太さ（0〜8px）';
+ update();
+}
+[...el('mode').children].forEach((b,i)=>b.onclick=()=>choose(i));el('thick').oninput=update;el('reset').onclick=()=>choose(0);choose(0);
+</script></body></html>
