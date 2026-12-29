@@ -1,212 +1,413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>widthが箱ごとに決まる流れ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>widthが箱ごとに決まる流れ｜実演</title>
 <style>
-  :root { color-scheme: light; font-family: system-ui, "Noto Sans JP", sans-serif; color: #172c42; background: #f4f7fa; }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  main { max-width: 900px; margin: auto; padding: 24px 16px 52px; }
-  h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.35; margin: 0 0 8px; letter-spacing: -.03em; }
-  h2 { font-size: 20px; margin: 0 0 8px; }
-  p { margin: 8px 0; line-height: 1.7; }
-  .lead { color: #52667b; margin-bottom: 22px; }
-  .panel { padding: clamp(16px, 3vw, 24px); background: #fff; border: 1px solid #dce5ee; border-radius: 14px; margin-top: 16px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
-  button { font: inherit; font-size: 14px; padding: 9px 14px; border: 1px solid #b9c8d8; border-radius: 8px; background: #fff; color: #23415e; cursor: pointer; }
-  button[aria-pressed="true"] { background: #174d82; border-color: #174d82; color: white; }
-  button:focus-visible, input:focus-visible { outline: 3px solid #d39b25; outline-offset: 2px; }
-  .range { display: flex; align-items: center; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
-  #outer-range { width: min(100%, 300px); accent-color: #174d82; }
-  output { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .preview { overflow-x: auto; padding: 12px 4px; border-block: 1px solid #e4ebf2; }
-  /* 実演の主役：幅に関わるプロパティだけを用いる。 */
-  .outer {
-    width: 300px;
-    background: #e6edf5;
-    outline: 1px solid #8096ad;
-  }
-  .parent {
-    max-width: 380px;
-    background: #cfe4fa;
-    outline: 1px solid #3182ce;
-  }
-  .child {
-    width: 100%;
-    min-height: 54px;
-    background: #b8efd7;
-    outline: 1px solid #26845c;
-  }
-  .box-label { display: block; font-size: 14px; font-weight: 650; padding: 7px 8px; }
-  .child .box-label { padding-block: 14px; }
-  .hint { color: #52667b; font-size: 13px; }
-  .result { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
-  .result > div { padding: 10px; border-radius: 8px; }
-  .result span { display: block; font-size: 13px; }
-  .result strong { display: block; font-size: clamp(17px,4vw,24px); font-variant-numeric: tabular-nums; }
-  .result .outer-result { background: #e6edf5; }
-  .result .parent-result { background: #cfe4fa; }
-  .result .child-result { background: #b8efd7; }
-  .summary { background: #f1f6fc; border-left: 4px solid #3182ce; padding: 9px 12px; margin: 14px 0; }
-  pre { overflow: auto; margin: 14px 0 0; padding: 14px; background: #162637; border-radius: 8px; color: #ecf4fc; font-size: 14px; line-height: 1.55; }
-  code { font-family: ui-monospace, Consolas, monospace; }
-  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-top: 16px; }
-  .case { border: 1px solid #dce5ee; border-radius: 10px; padding: 12px; min-width: 0; }
-  .case h3 { margin: 0 0 6px; font-size: 15px; }
-  .case p { font-size: 13px; margin: 6px 0 0; min-height: 2.8em; }
-  .case-scroll { overflow-x: auto; padding: 4px 4px 6px; }
-  .case-area { width: 260px; background: #e6edf5; outline: 1px solid #8096ad; line-height: 2; min-height: 42px; font-size: 16px; }
-  .sample { width: auto; background: #b8efd7; outline: 1px solid #26845c; white-space: nowrap; }
-  .sample-inline { display: inline; }
-  .sample-block { display: block; }
-  .sample-inline-block { display: inline-block; }
-  .sample-img { display: block; height: auto; }
-  .cases[data-width="fixed"] .sample { width: 180px; }
-  .measure-result { font-size: 14px; font-weight: 700; margin-top: 5px; display: block; }
-  @media (max-width: 370px) { main { padding-inline: 10px; } .panel { padding-inline: 12px; } .result > div { padding: 8px 5px; } }
+:root{
+ --paper:#fafaf7; --ink:#283b37; --quiet:#50665e; --green:#28624f; --deep:#1e4f40; --mint:#e2f2e9;
+ --sky:#e6f1f8; --blue:#395f79; --apricot:#fcebd9; --ochre:#795126; --line:#cbd6ce;
+ --edge:#77877e; --mono:"Cascadia Mono",Consolas,Menlo,monospace; color-scheme:light;
+ font-family:"Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+ font-size:16px; color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;line-height:1.92;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre,figure,ol,ul{margin:0}
+[hidden]{display:none!important}
+body{overflow-wrap:anywhere;line-break:strict}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+button,input,summary{font:inherit;cursor:pointer;touch-action:manipulation}
+a,button,input,summary{outline-offset:4px}
+:focus-visible{outline:3px solid #987031}
+button{color:var(--deep);background:white;border:1px solid var(--edge);border-radius:7px;font-weight:650;line-height:1.45;font-size:.9rem;min-height:42px;padding:8px 14px}
+button:hover:not(:disabled),.option:hover{background:#eef5f1;border-color:var(--green)}
+button[aria-pressed=true],.solid{color:white;background:var(--green);border-color:var(--green)}
+button[aria-pressed=true]:hover:not(:disabled),.solid:hover:not(:disabled){background:var(--deep)}
+button:disabled{background:#e4e8e4;color:#53635d;border-color:#cdd7cf;cursor:default}
+code,kbd{font-family:var(--mono);font-size:.94em;letter-spacing:-.02em}
+p code,li code,td code,th code{color:var(--deep);background:#eaf0eb;border-radius:4px;padding:.05em .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+strong{font-weight:750;color:#184c3a}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.6;font-size:15px;letter-spacing:0}
+.wrap{width:min(928px,100% - 64px);margin:0 auto}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap,.id,.nav,.row,.sets,.actions,.quizbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.top .wrap,.row,.quizbar{justify-content:space-between}
+.top .wrap{min-height:69px;padding:12px 0;font-size:.88rem}
+.id,.nav a{font-weight:700;text-decoration:none;color:var(--deep)}
+.id svg{flex-shrink:0}
+.id .chapter{color:var(--quiet);font-weight:550}
+.nav{gap:clamp(13px,3vw,32px)}
+.nav a:hover{text-decoration:underline}
+header{padding:46px 0 0}
+.kicker,.label,.mini{font-size:.84rem;font-weight:700;color:var(--green);letter-spacing:.04em;line-height:1.6}
+.kicker{display:flex;gap:.7em;align-items:center}
+.kicker:before{content:"";width:25px;height:2px;background:var(--green)}
+h1{font-size:clamp(26px,4.25vw,43px);line-height:1.39;letter-spacing:.005em;margin:9px 0 20px;word-break:keep-all;overflow-wrap:anywhere}
+h1 b{font-family:var(--mono);color:var(--green);letter-spacing:-.04em;font-size:1.07em}
+header p{font-size:clamp(16px,1.75vw,18px);max-width:49em;line-height:1.93}
+header p+p,.copy p+p{margin-top:12px}
+section,article,[id],h2{scroll-margin-top:18px}
+h2{font-size:clamp(21px,2.7vw,28px);line-height:1.55;letter-spacing:.005em;text-wrap:pretty}
+h3{font-size:1.12rem;line-height:1.6}
+.part{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.part>.num{display:block;font:700 15px var(--mono);color:var(--green);margin-bottom:9px;letter-spacing:.055em}
+.part h2{margin-bottom:16px}
+.copy{max-width:790px;margin:0 auto}
+.copy p,.copy li{font-size:1.045rem}
+.copy ul,.copy ol{padding-left:1.52em;margin:16px 0}
+.copy li+li{margin-top:6px}
+.copy li::marker{color:var(--green);font-weight:bold}
+.codes{margin:20px 0;display:grid;grid-template-columns:1.2fr 1fr;background:#edf2ee;border:1px solid var(--line);border-radius:12px}
+.codes>div{padding:17px 20px;min-width:0}
+.codes>div+div{border-left:1px solid var(--line)}
+.codes pre{margin-top:10px;font-size:.94rem}
+.codes .mini,details .mini{letter-spacing:.06em;font-family:var(--mono)}
+.copy figure{margin:25px auto 18px}
+.copy figure img{display:block;width:100%;max-width:580px;margin:auto}
+.copy figcaption{color:var(--quiet);font-size:14px;margin-top:8px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:1rem;line-height:1.7;text-align:left}
+th,td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e5ede7;color:#224b3e;font-size:.91rem}
+th:first-child{border-radius:8px 0 0 0}
+th:last-child{border-radius:0 8px 0 0}
+td:first-child{font-weight:650}
+.jump{display:inline-flex;align-items:center;color:var(--green);font-weight:700;margin:5px 0}
+.jump::after{content:'↑';margin-left:7px}
+.lab,.quizbox{margin-top:26px;padding:clamp(20px,3.65vw,34px);background:#fff;border:1px solid #b9c9bf;border-radius:16px}
+.lab h2,.quizbox h3{font-size:clamp(19px,2.5vw,24px);line-height:1.5}
+.lab>.row:first-child{gap:6px;margin-bottom:6px}
+.reset{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:.84rem;font-weight:650;border:0;padding:5px;min-height:32px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.reset svg{width:16px;height:16px}
+.lab .helper,.helper,.small{color:var(--quiet);font-size:.88rem;line-height:1.72}
+.lab>p{margin:4px 0 0}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 34px;margin-top:22px;align-items:center}
+.controls label,.controls .field{font-size:.9rem;font-weight:650}
+.controls output{font-size:1.24rem;font-weight:700;color:var(--green);font-family:var(--mono)}
+.sets{gap:6px}
+.sets button{font-family:var(--mono);padding:8px 12px;min-height:40px;font-size:.94rem}
+.sliderline{display:flex;gap:14px;align-items:center;margin:3px 0}
+.sliderline>span{font:13px var(--mono);color:var(--quiet);white-space:nowrap;flex:none}
+.sliderline input{flex:1;min-width:0}
+header p code,.copy p code,.copy li code{white-space:nowrap}
+input[type=range]{display:block;margin:0;width:100%;min-width:0;accent-color:var(--green);height:32px}
+.fieldgroup{border-left:1px solid var(--line);padding-left:32px}
+.fieldgroup .sets{margin-top:7px}
+.presets{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px}
+.presets>span{font-size:.84rem;color:var(--quiet)}
+.plot{margin:20px 0 13px;padding:39px 20px 18px;background:var(--paper);border-radius:10px;--tag:56px;--size:90px;--g:12px;--pin:63.333333%}
+.trackrow{display:grid;grid-template-columns:var(--tag) 1fr var(--size);gap:var(--g);align-items:center;font-weight:700;font-size:.95rem;line-height:1.3}
+.trackrow+.trackrow{margin-top:13px}
+.trackrow output,.trackrow .value{font:700 19px var(--mono);letter-spacing:-.025em;text-align:right}
+.track{position:relative;height:32px;background-image:linear-gradient(to right,#d9dfd9 1px,transparent 1px);background-size:16.666667% 100%;background-color:#edf0eb;box-shadow:inset -1px 0 #d9dfd9}
+.bar{position:relative;display:block;height:100%;border:1.25px solid var(--rule);background:var(--fill);box-shadow:inset -3px 0 var(--rule)}
+.o{--rule:#66736c;--fill:#e7e7df}
+.p{--rule:#446d86;--fill:var(--sky)}
+.c{--rule:var(--green);--fill:var(--mint)}
+.p .value,.p output{color:var(--blue)}
+.c .value,.c output{color:var(--green)}
+.ruler{position:relative;margin:0 calc(var(--size) + var(--g)) 0 calc(var(--tag) + var(--g))}
+.ruler span,.ruler small{position:absolute;font:600 13px var(--mono);color:var(--quiet);white-space:nowrap;bottom:8px}
+.ruler small{font-family:inherit;color:var(--blue);left:var(--pin);transform:translateX(-50%)}
+.ruler span:last-child{right:0}
+.ruler:after{content:"";height:126px;position:absolute;border-left:1.5px dashed #476a80;left:var(--pin);z-index:2;pointer-events:none;top:-4px}
+.space{position:absolute;top:0;bottom:0;left:var(--pin);background:repeating-linear-gradient(125deg,#fcebd9,#fcebd9 6px,#daba93 6px,#daba93 7px);border-right:1px dashed #956432}
+.steps{display:flex;gap:18px;margin:14px 0 0;font-size:.94rem}
+.steps p{flex:1;line-height:1.7}
+.steps b{color:var(--deep);font-weight:700;margin-right:5px}
+.mininote{font-size:.8rem;color:var(--quiet);line-height:1.6}
+details{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.92rem}
+summary{font-size:.92rem;font-weight:700;color:var(--green)}
+details pre{padding:14px 16px;border-radius:8px;background:#f0f4f1;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab table{font-size:.9rem;margin:10px 0}
+.typesbar{margin-top:20px}
+.typegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 14px}
+.typecard{padding:17px 18px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.typecard h3{font:700 1.03rem var(--mono);color:var(--deep)}
+.typecard h3 span{font:500 .82rem "Yu Gothic UI","Meiryo",sans-serif;color:var(--quiet)}
+.sampleview{max-width:260px;margin:14px 0 9px;height:64px;display:flex;align-items:center;overflow:clip;overflow-clip-margin:2px}
+.sampleframe{background:var(--sky);outline:1px solid var(--blue);height:62px;line-height:38px;width:260px;flex:none;transform-origin:left center;font-family:inherit;white-space:nowrap;font-size:16px}
+.sample{box-sizing:content-box;margin:0;padding:0;border:0;background:var(--mint);outline:1px solid var(--green);color:#1b4336;white-space:nowrap;width:auto;height:auto;max-width:none;vertical-align:top}
+.typecard output{font:700 16px var(--mono);color:var(--deep)}
+.typecard p{font-size:.88rem;line-height:1.7;margin-top:6px}
+.metrics{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:.83rem;line-height:1.5;color:var(--quiet)}
+.metrics span{font-family:var(--mono);font-size:.9rem}
+.probe{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none}
+.probe *{margin:0;padding:0;border:0;box-sizing:content-box;white-space:nowrap}
+.quizbar{margin:0 0 12px;gap:12px}
+.quizbar h2{margin:0}
+.quiznav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quiznav a{border:1px solid var(--edge);border-radius:6px;color:var(--deep);padding:5px 18px;font-size:.91rem;font-weight:bold;text-decoration:none;background:#fff}
+.quiznav a[aria-current=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.quiznav a:hover{text-decoration:underline}
+.quizbox{margin-top:16px;scroll-margin-top:20px}
+.quizbox .qtext{font-weight:600;line-height:1.85;margin:12px 0 5px}
+.qinit{margin:18px 0 16px;background:var(--paper);border-radius:8px;padding:16px 18px}
+.structure{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.structure span{flex:1;min-width:100px;border:1px solid var(--rule);background:var(--fill);border-radius:5px;padding:6px 12px;line-height:1.6;font-size:.9rem}
+.structure span b{font:700 1rem var(--mono);display:block}
+.qinit .label{display:block;margin-bottom:10px}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+legend{padding:0;margin-bottom:10px;font-weight:700;font-size:.95rem}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--edge);padding:12px 13px;border-radius:8px;cursor:pointer;font-size:.95rem;line-height:1.55}
+.option span{display:grid;place-items:center;flex-shrink:0;border:1px solid var(--edge);border-radius:50%;height:29px;width:29px;font:700 .91rem var(--mono)}
+.option input{position:absolute;opacity:0;width:1px;height:1px}
+.option:has(input:focus-visible){outline:3px solid #987031;outline-offset:2px}
+.option:has(input:checked){box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:var(--mint);font-weight:700}
+.option:has(input:checked) span{background:var(--green);color:white;border-color:var(--green)}
+.outcomes{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:17px 0 0}
+.measure{padding:14px;background:var(--paper);border-radius:8px;min-width:0}
+.measure .trackrow,.qinit .trackrow{--tag:40px;--g:10px;--size:65px;font-size:.86rem}
+.measure .trackrow.long,.qinit .trackrow.long{--tag:92px;font:600 13px var(--mono)}
+.measure .track,.qinit .track{height:22px;background:rgba(81,112,118,.10);box-shadow:inset -1px 0 #a9bcb1}
+.measure .trackrow+.trackrow,.qinit .trackrow+.trackrow{margin-top:8px}
+.measure .value,.qinit .trackrow .value{font-size:.91rem}
+.measure .label{display:block;margin-bottom:9px}
+.measure.wait{border:1px dashed var(--edge);display:flex;flex-direction:column;justify-content:center;background:white}
+.pred .bar{border-style:dashed;box-shadow:none}
+.answer{background:#eff7f2}
+.actions{margin-top:17px;gap:16px}
+.actions .solid{padding:11px 24px}
+.feedback{margin-top:18px;border-radius:9px;padding:18px 20px;font-size:.95rem;background:var(--mint)}
+.feedback.again{background:var(--apricot)}
+.feedback.again strong{color:#6c4721}
+.feedback p{margin-top:5px}
+.feedback details{border-top:1px solid currentColor}
+.feedback ul{margin:6px 0 0;padding-left:1.35em}
+.feedback li+li{margin-top:5px}
+.qfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-size:.87rem}
+.qfoot a{font-weight:650}
+footer{margin-top:42px;padding:22px 0 42px;border-top:1px solid var(--line);font-size:.86rem;color:var(--quiet)}
+footer .row{gap:10px}
+.end{margin-top:34px}
+.end ul{padding-left:1.35em}
+.end ul li::marker{color:var(--green)}
+.part p+table{margin-top:18px}
+@media(max-width:800px){
+ .wrap{width:calc(100% - 44px)}
+ .codes{grid-template-columns:1fr}
+ .codes>div+div{border-left:0;border-top:1px solid var(--line)}
+ .typecard{padding:14px}
+ .fieldgroup{padding-left:18px}
+ .controls{gap:16px}
+ .outcomes{grid-template-columns:1fr}
+ .option{font-size:.9rem}
+ .options{grid-template-columns:1fr}
+ .top .wrap{font-size:.83rem}
+}
+@media(max-width:650px){
+ :root{line-height:1.83}
+ .wrap{width:calc(100% - 32px)}
+ .top .wrap{min-height:0;padding:12px 0;gap:6px}
+ .id svg{width:24px;height:21px}
+ .top .id .chapter{display:none}
+ .nav{gap:14px;font-size:.8rem}
+ .top .id{font-size:.85rem;gap:6px}
+ header{padding-top:28px}
+ h1{font-size:clamp(23px,6vw,32px);margin:8px 0 14px;letter-spacing:-.02em}
+ header p,.copy p,.copy li{font-size:1rem}
+ .part{margin-top:32px;padding-top:22px}
+ .part h2{font-size:1.22rem}
+ .part>.num{margin-bottom:5px}
+ .lab,.quizbox{padding:19px 15px;border-radius:12px;margin-top:18px}
+ .lab>p.helper,.small,.helper{font-size:.89rem}
+ .controls{grid-template-columns:1fr;gap:13px;margin-top:15px}
+ .fieldgroup{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border-left:none;padding:0;border-top:1px solid var(--line);padding-top:11px}
+ .fieldgroup .sets{margin-top:0}
+ .presets{margin:0}
+ .presets .sets{width:100%;justify-content:space-between}
+ .presets button{flex:1;padding:8px 6px}
+ .plot{--tag:33px;--g:7px;--size:57px;padding:34px 9px 14px;margin:16px 0 10px}
+ .ruler span,.ruler small{font-size:.73rem}
+ .ruler span:last-child{font-size:.68rem}
+ .ruler:after{height:102px}
+ .trackrow{font-size:.83rem}
+ .trackrow+.trackrow{margin-top:11px}
+ .track{height:25px}
+ .trackrow output{font-size:.94rem}
+ .steps{display:block;font-size:.91rem;margin-top:10px}
+ .steps p+p{margin-top:6px}
+ .typegrid{grid-template-columns:1fr;gap:12px;margin:16px 0}
+ .typecard{padding:14px}
+ .sampleview{margin:10px 0}
+ .typesbar{margin-top:14px}
+ .sets button{min-height:42px}
+ h3{font-size:1rem}
+ .codes>div{padding:13px}
+ .codes pre,pre{font-size:13px;line-height:1.65}
+ th,td{padding:10px 7px;font-size:.85rem;line-height:1.6}
+ td code,th code{font-size:.9em}
+ table{margin:17px 0}
+ .quizbar{margin-top:16px}
+ .quizbar h2{margin-bottom:0}
+ .qinit,.measure,.feedback{padding:12px}
+ .structure{flex-direction:column;gap:6px}
+ .structure span{display:flex;justify-content:space-between;align-items:center;gap:6px}
+ .structure span b{font-size:.95rem}
+ .quizbox h3{font-size:1.14rem}
+ .quizbox .qtext{font-size:.96rem}
+ .option{padding:10px}
+ .measure .trackrow.long,.qinit .trackrow.long{--tag:86px;--g:6px;--size:55px;font-size:.76rem}
+ .option span{width:25px;height:25px}
+ .measure .value,.qinit .trackrow .value{font-size:.81rem}
+ .actions{gap:12px}
+ .actions .solid{padding:10px 18px}
+ .feedback{font-size:.92rem}
+ .qfoot{font-size:.85rem}
+ .mininote{font-size:.79rem}
+ .copy figure img{max-width:520px}
+}
+@media(max-width:420px){.top .wrap{align-items:flex-start;flex-direction:column;gap:6px}.top .id .chapter{display:inline}.nav{display:flex;gap:25px}.ruler small{left:var(--pin);font-size:11px}.ruler span:last-child{visibility:hidden}.lab,.quizbox{margin-left:-3px;margin-right:-3px}.codes pre{font-size:12.6px}}
+@media(max-width:355px){.wrap{width:calc(100% - 24px)}.lab,.quizbox{padding:16px 11px}.measure .trackrow.long,.qinit .trackrow.long{--tag:80px;--size:53px;font-size:.7rem}.option{font-size:.85rem}.top .id .chapter{font-size:.78rem}.actions .solid{padding:10px 12px}.codes>div{padding:10px}.nav{gap:18px}tr td{font-size:.79rem}}
+@media print{.top,.nav,.actions,.reset,.controls,.jump,.quiznav,.qfoot{display:none}body,:root{background:white}.wrap{width:100%}.lab,figure,tr,.typecard,.codes,.qinit,.feedback{break-inside:avoid}.quizbox[hidden]{display:block!important}h2,h3{break-after:avoid}.plot,.typecard,.bar,.sample,th,.structure span{print-color-adjust:exact}header{padding-top:10px}}
 </style>
 </head>
-<body>
-<main>
-  <h1>widthが箱ごとに決まる流れ</h1>
-  <p class="lead">外側の幅を変えて、親と子の幅が何を基準に決まるか確認する。</p>
+<body id="top">
+<div class="top"><div class="wrap"><a class="id" href="#top"><svg aria-hidden="true" width="32" height="29" viewBox="0 0 32 29"><rect x="1" y="2" width="30" height="6" rx="1" fill="#dbe3d8" stroke="#476456"/><rect x="1" y="11" width="23" height="6" rx="1" fill="#e6f1f8" stroke="#395f79"/><rect x="1" y="20" width="15" height="6" rx="1" fill="#28624f"/></svg>HTML・CSS <span class="chapter">／　ボックスとdisplay</span></a>
+<nav aria-label="ページ内の移動" class="nav"><a href="#flow">親子の幅</a><a href="#types">箱の種類</a></nav></div></div>
+<main class="wrap">
+<header><div class="kicker">導入　／　第5章 第1節　／　実演</div>
+<h1><b>width</b>が箱ごとに<wbr>決まる流れ</h1>
+<p>外側・親・子の順に、余白と枠線のない3つの <code>div</code> を入れ子にする。親の <code>width</code> は初期値の <code>auto</code>。子の幅は何を基準に決まるだろうか。</p></header><section id="flow" class="lab" aria-labelledby="flowTitle">
+ <div class="row">
+  <h2 id="flowTitle">外側を広げると、どうなる？</h2>
+  <button type="button" class="reset" id="resetFlow" aria-label="外側300px、子100%に戻す"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 3v5h5M3.2 8A7.2 7.2 0 1 1 4 14"/></svg>初期値に戻す</button>
+ </div>
+ <p class="helper">親の上限は380px。まずは子を100%にして、外側を500pxに広げてみよう。</p>
+ <div class="controls">
+  <div>
+   <div class="row"><label for="width">外側の幅</label><output for="width" id="widthVal">300px</output></div>
+   <div class="sliderline"><span>240</span><input type="range" id="width" min="240" max="600" step="10" value="300" aria-label="外側の幅（px）"><span>600</span></div>
+   <div class="presets"><div class="sets" role="group" aria-label="外側の幅を選ぶ"><button data-width="300" aria-pressed="true">300px</button><button data-width="380" aria-pressed="false">380px</button><button data-width="500" aria-pressed="false">500px</button></div></div>
+  </div>
+  <div class="fieldgroup"><span class="field">子の width</span>
+   <div class="sets" role="group" aria-label="子の幅を指定"><button data-pct="100" aria-pressed="true">100%</button><button data-pct="50" aria-pressed="false">50%</button></div>
+  </div>
+ </div>
+ <div class="probe" aria-hidden="true"><div id="outer" style="width:300px"><div id="parent" style="max-width:380px"><div id="measuredChild" style="width:100%">子</div></div></div></div>
+ <div class="plot" role="group" aria-label="3つの箱の幅を比べる">
+  <div class="ruler" aria-hidden="true"><span>0</span><small>親の上限 380px</small><span>600px</span></div>
+  <div class="trackrow o"><span>外側</span>
+  <div class="track" aria-hidden="true"><span class="bar" id="bar0" style="width:50%"></span></div>
+  <output id="metric0" aria-label="外側の幅">300px</output></div>
+<div class="trackrow p"><span>親</span>
+  <div class="track" aria-hidden="true"><span id="unused" class="space" hidden></span><span class="bar" id="bar1" style="width:50%"></span></div>
+  <output id="metric1" aria-label="親の幅">300px</output></div>
+<div class="trackrow c"><span>子</span>
+  <div class="track" aria-hidden="true"><span class="bar" id="bar2" style="width:50%"></span></div>
+  <output id="metric2" aria-label="子の幅">300px</output></div>
+ </div>
+ <p class="mininote">数値はブラウザーで測った幅。横棒は600pxを右端として、同じ縮尺で示している。</p>
+ <div class="steps" aria-live="polite" aria-atomic="true"><p><b>① 親</b> <span id="parentText"></span></p><p><b>② 子</b> <span id="childText"></span></p></div>
+ <details id="codeFlow"><summary>初期値と比べる・今のCSSを見る</summary>
+  <table><thead><tr><th>箱</th><th>初期値の幅</th><th>今の幅</th></tr></thead><tbody id="pairs"></tbody></table>
+  <pre><code id="flowCode"></code></pre>
+  <p class="helper">3つとも通常フローの <code>div</code>。余白と枠線は付けていない。線と色は図の目印。</p>
+ </details>
+</section>
 
-  <section class="panel" aria-labelledby="flow-title">
-    <h2 id="flow-title">親と子の幅を比べる</h2>
-    <p>外側を300pxと500pxに切り替える。親の <code>max-width: 380px</code> と、子の <code>width: 100%</code> は変えない。</p>
-    <div class="controls">
-      <button type="button" class="preset" data-width="300" aria-pressed="true">外側 300px</button>
-      <button type="button" class="preset" data-width="500" aria-pressed="false">外側 500px</button>
-    </div>
-    <div class="range">
-      <label for="outer-range">外側の幅</label>
-      <input id="outer-range" type="range" min="240" max="600" step="10" value="300">
-      <output id="range-value" for="outer-range">300px</output>
-    </div>
-    <p class="hint">箱は実際のCSSピクセル幅で表示します。画面に収まらない場合は横にスクロールできます。枠線は説明用の outline です。</p>
-    <div class="preview" tabindex="0" aria-label="入れ子の箱を横スクロールして確認">
-      <div class="outer" id="outer">
-        <span class="box-label" id="outer-label">外側 300px</span>
-        <div class="parent" id="parent">
-          <span class="box-label" id="parent-label">親 300px</span>
-          <div class="child" id="child"><span class="box-label" id="child-label">子 300px</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="result" aria-live="polite">
-      <div class="outer-result"><span>外側</span><strong id="outer-width">300px</strong></div>
-      <div class="parent-result"><span>親</span><strong id="parent-width">300px</strong></div>
-      <div class="child-result"><span>子</span><strong id="child-width">300px</strong></div>
-    </div>
-    <div class="summary" id="summary" aria-live="polite">親は外側に合わせて300px。子は親を基準に300px。</div>
-    <pre><code id="example-code">.outer {
-  width: 300px;
-}
-
-.parent {
-  max-width: 380px;
-}
-
-.child {
-  width: 100%;
-}</code></pre>
-    <p class="hint">通常フローのブロック要素を使い、margin・padding・borderによる幅の違いを除いている。</p>
-  </section>
-
-  <section class="panel" aria-labelledby="type-title">
-    <h2 id="type-title">箱の種類によって auto はどう変わる？</h2>
-    <p>外側の幅はすべて260px。<code>width: auto</code> と <code>width: 180px</code> を切り替えて、幅が効く箱と効かない箱を比較する。</p>
-    <div class="controls" role="group" aria-label="箱に指定するwidth">
-      <button type="button" class="type-mode" data-mode="auto" aria-pressed="true">width: auto</button>
-      <button type="button" class="type-mode" data-mode="fixed" aria-pressed="false">width: 180px</button>
-    </div>
-    <div class="cases" id="cases" data-width="auto">
-      <article class="case">
-        <h3>block</h3>
-        <div class="case-scroll"><div class="case-area"><div class="sample sample-block">同じ内容</div></div></div>
-        <output class="measure-result"></output><p>通常は利用可能な横幅に合わせる。</p>
-      </article>
-      <article class="case">
-        <h3>inline（非置換要素）</h3>
-        <div class="case-scroll"><div class="case-area"><span class="sample sample-inline">同じ内容</span></div></div>
-        <output class="measure-result"></output><p>widthを指定しても基本的に適用されない。</p>
-      </article>
-      <article class="case">
-        <h3>inline-block</h3>
-        <div class="case-scroll"><div class="case-area"><span class="sample sample-inline-block">同じ内容</span></div></div>
-        <output class="measure-result"></output><p>autoでは内容に応じた幅になりやすい。</p>
-      </article>
-      <article class="case">
-        <h3>img（置換要素）</h3>
-        <div class="case-scroll"><div class="case-area"><img class="sample sample-img" alt="固有幅120pxの例" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Crect width='120' height='40' fill='%23b8efd7'/%3E%3Cpath d='M10 32L36 8 62 32 86 17 110 32Z' fill='%2326845c'/%3E%3C/svg%3E"></div></div>
-        <output class="measure-result"></output><p>この画像の固有幅は120px。指定で変更できる。</p>
-      </article>
-    </div>
-  </section>
+<section id="types" class="lab" aria-labelledby="typesTitle">
+ <div class="row"><h2 id="typesTitle">4つの箱に同じ幅を指定する</h2>
+ <button type="button" class="reset" id="resetType" aria-label="4つの箱をautoに戻す"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 3v5h5M3.2 8A7.2 7.2 0 1 1 4 14"/></svg>初期値に戻す</button></div>
+ <p class="helper">水色はどれも幅260px。中の箱を180pxに切り替えて、右端が動かないのはどれか見てみよう。</p>
+ <div class="row typesbar"><div class="sets" role="group" aria-label="4種類の箱のwidth"><button data-mode="auto" aria-pressed="true">width: auto</button><button data-mode="180px" aria-pressed="false">width: 180px</button></div></div>
+ <div class="typegrid"><div class="typecard"><h3>block <span>／ div</span></h3>
+   <div class="sampleview"><div class="sampleframe"><div class="sample" style="display:block">同じ内容</div></div></div>
+   <div class="metrics"><div>初期値 <span id="typeBase0"></span></div><div>現在 <output id="typeNow0" aria-label="blockの実測"></output></div></div>
+   <p>このブロックは auto で行の横幅を使う。</p></div>
+<div class="typecard"><h3>inline <span>／ span・非置換要素</span></h3>
+   <div class="sampleview"><div class="sampleframe"><span class="sample" style="display:inline">同じ内容</span></div></div>
+   <div class="metrics"><div>初期値 <span id="typeBase1"></span></div><div>現在 <output id="typeNow1" aria-label="inlineの実測"></output></div></div>
+   <p>文字だけのインラインには width が効かない。</p></div>
+<div class="typecard"><h3>inline-block <span>／ span</span></h3>
+   <div class="sampleview"><div class="sampleframe"><span class="sample" style="display:inline-block">同じ内容</span></div></div>
+   <div class="metrics"><div>初期値 <span id="typeBase2"></span></div><div>現在 <output id="typeNow2" aria-label="inline-blockの実測"></output></div></div>
+   <p>短い文字に合う幅から、指定した幅に変わる。</p></div>
+<div class="typecard"><h3>img <span>／ 置換要素</span></h3>
+   <div class="sampleview"><div class="sampleframe"><img class="sample" alt="固有幅120pxの山のイラスト" style="display:block" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2240%22%20viewBox%3D%220%200%20120%2040%22%3E%3Crect%20width%3D%22120%22%20height%3D%2240%22%20fill%3D%22%23e2f2e9%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2211%22%20r%3D%226%22%20fill%3D%22%23c58f55%22%2F%3E%3Cpath%20d%3D%22M3%2037L33%206%2068%2037Z%22%20fill%3D%22%2328624f%22%2F%3E%3Cpath%20d%3D%22M50%2037L75%2017%2086%2026%2096%2018%20117%2037Z%22%20fill%3D%22%235b8878%22%2F%3E%3C%2Fsvg%3E"></div></div>
+   <div class="metrics"><div>初期値 <span id="typeBase3"></span></div><div>現在 <output id="typeNow3" aria-label="imgの実測"></output></div></div>
+   <p>画像の固有サイズは120px × 40px。高さは auto。</p></div></div>
+ <p id="typeDesc" class="helper" aria-live="polite"></p>
+ <p class="mininote">文字の幅はフォントによって変わる。数値は小数第1位まで表示。狭い画面では図だけを縮小する。</p>
+</section>
 </main>
+<footer class="wrap"><div class="row"><span>HTML・CSS　／　導入　5章1節</span><a href="#top">ページの先頭へ ↑</a></div></footer>
 <script>
-const range = document.querySelector('#outer-range');
-const outer = document.querySelector('#outer');
-const parent = document.querySelector('#parent');
-const child = document.querySelector('#child');
-const presets = [...document.querySelectorAll('.preset')];
-
-function widthOf(element) {
-  return Math.round(element.getBoundingClientRect().width * 10) / 10;
+'use strict';
+const $ = id=>document.getElementById(id);
+const all = sel=>Array.from(document.querySelectorAll(sel));
+const measure = el=>el.getBoundingClientRect().width;
+const px = n=>Math.round(n*10)/10+'px';
+function selectButtons(key,value){
+  all('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(value)));
 }
-
-function setOuterWidth(value) {
-  const width = Number(value);
-  range.value = width;
-  outer.style.width = width + 'px';
-  const outerWidth = widthOf(outer);
-  const parentWidth = widthOf(parent);
-  const childWidth = widthOf(child);
-  document.querySelector('#range-value').textContent = width + 'px';
-  const widths = [
-    ['outer', '外側', outerWidth],
-    ['parent', '親', parentWidth],
-    ['child', '子', childWidth]
-  ];
-  widths.forEach(([id, label, size]) => {
-    document.querySelector('#' + id + '-label').textContent = label + ' ' + size + 'px';
-    document.querySelector('#' + id + '-width').textContent = size + 'px';
+const range=$('width');
+let pct=100;
+function updateFlow(){
+  const w=range.valueAsNumber;
+  $('outer').style.width=px(w);
+  $('measuredChild').style.width=pct+'%';
+  const [outside,parentWidth,childWidth]=['outer','parent','measuredChild'].map(id=>measure($(id)));
+  const sizes=[outside,parentWidth,childWidth];
+  $('widthVal').textContent=px(outside);
+  range.setAttribute('aria-valuetext',px(w));
+  selectButtons('width',w);
+  selectButtons('pct',pct);
+  const names=['外側','親','子'];
+  sizes.forEach((size,i)=>{
+    $('metric'+i).textContent=px(size);
+    $('bar'+i).style.width=size/600*100+'%';
   });
-  presets.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.width) === width));
-  document.querySelector('#summary').textContent =
-    (outerWidth > 380
-      ? '親はmax-widthによって' + parentWidth + 'pxで止まる。'
-      : '親は外側に合わせて' + parentWidth + 'px。') +
-    '子は親を基準に' + childWidth + 'px。';
-  document.querySelector('#example-code').textContent =
-    '.outer {\n  width: ' + width + 'px;\n}\n\n.parent {\n  max-width: 380px;\n}\n\n.child {\n  width: 100%;\n}';
+  const spare=outside-parentWidth;
+  $('unused').hidden=spare<=0;
+  $('unused').style.width=(spare/600)*100+'%';
+  $('parentText').textContent=spare>0
+    ?'上限の'+px(parentWidth)+'で止まる。斜線の部分は残りの'+px(spare)+'。'
+    :outside===380?'外側がちょうど上限と同じ380px。親も380pxになる。'
+    :'外側が上限より狭いので、親も'+px(parentWidth)+'になる。';
+  $('childText').textContent='親の幅が基準。'+px(parentWidth)+' × '+pct+'% = '+px(childWidth)+'。';
+  $('pairs').innerHTML=sizes.map((s,i)=>'<tr><th scope="row">'+names[i]+'</th><td>300px</td><td>'+px(s)+'</td></tr>').join('');
+  $('flowCode').textContent='.outer  { width: '+px(outside)+'; }\n.parent { max-width: 380px; }\n.child  { width: '+pct+'%; }';
 }
+all('[data-width]').forEach(btn=>btn.addEventListener('click',()=>{range.value=btn.dataset.width;updateFlow()}));
+all('[data-pct]').forEach(btn=>btn.addEventListener('click',()=>{pct=Number(btn.dataset.pct);updateFlow()}));
+range.addEventListener('input',updateFlow);
+$('resetFlow').addEventListener('click',()=>{range.value='300';pct=100;updateFlow()});
+all('[data-half]').forEach(a=>a.addEventListener('click',()=>{range.value='500';pct=50;updateFlow()}));
+updateFlow();
 
-presets.forEach(button => button.addEventListener('click', () => setOuterWidth(button.dataset.width)));
-range.addEventListener('input', () => setOuterWidth(range.value));
-setOuterWidth(range.value);
-
-const cases = document.querySelector('#cases');
-const modeButtons = [...document.querySelectorAll('.type-mode')];
-
-function measureCases() {
-  document.querySelectorAll('.case').forEach(card => {
-    card.querySelector('.measure-result').textContent = '実際の幅：' + widthOf(card.querySelector('.sample')) + 'px';
+let mode='auto';
+const samples=all('.sample');
+function updateTypes(){
+  selectButtons('mode',mode);
+  all('.sampleframe').forEach(el=>el.style.transform='none');
+  samples.forEach(el=>el.style.width='auto');
+  const base=samples.map(measure);
+  samples.forEach(el=>el.style.width=mode);
+  const values=samples.map(measure);
+  samples.forEach((el,i)=>{
+    $('typeBase'+i).textContent=px(base[i]);
+    $('typeNow'+i).textContent=px(values[i]);
+    const frame=el.parentElement;
+    const scale=Math.min(1,frame.parentElement.clientWidth/260);
+    frame.style.transform='scale('+scale+')';
   });
+  $('typeDesc').textContent=mode==='auto'
+    ?'auto では、2つの span がどちらも文字の幅（'+px(values[1])+'）に見える。'
+    :'2つの span のうち、inline は'+px(values[1])+'のまま。inline-block は'+px(values[2])+'に広がる。';
 }
-
-function setCaseMode(mode) {
-  cases.dataset.width = mode;
-  modeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
-  measureCases();
+all('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;updateTypes()}));
+$('resetType').addEventListener('click',()=>{mode='auto';updateTypes()});
+function updateAll(){
+  updateFlow();
+  updateTypes();
+  if(typeof refreshQuestions==='function') refreshQuestions();
 }
-
-modeButtons.forEach(button => button.addEventListener('click', () => setCaseMode(button.dataset.mode)));
-window.addEventListener('load', measureCases);
-window.addEventListener('resize', measureCases);
-setCaseMode('auto');
+window.addEventListener('resize',updateAll);
+window.addEventListener('load', updateAll);
+if(document.fonts)document.fonts.ready.then(updateAll);
+updateTypes();
 </script>
-</body>
-</html>
+</body></html>
