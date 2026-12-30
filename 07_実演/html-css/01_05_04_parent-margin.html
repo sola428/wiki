@@ -1,56 +1,132 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>親子の上マージンを比べる｜導入 5章4節</title>
-<style>*{box-sizing:border-box}html{background:#fafaf7;color:#283b37;font:16px/1.9 "Yu Gothic Medium","Meiryo",sans-serif;line-break:strict;overflow-wrap:anywhere;scroll-padding-top:16px}body{margin:0}main{max-width:854px;margin:auto;padding:32px 28px 70px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:2px solid #28624f;color:#28624f;font-size:.88rem;font-weight:bold}nav{display:flex;gap:16px}a{color:#235944;text-decoration-thickness:1px;text-underline-offset:.25em;font-weight:bold}h1,h2,h3{font-weight:700;line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.55rem,4vw,2.18rem);margin:30px 0 18px;letter-spacing:.025em}h2{margin:48px 0 18px;border-top:1px solid #bacbc3;padding-top:22px;font-size:1.35rem}h3{font-size:1.1rem;margin:22px 0 10px}p{margin:14px 0}strong{color:#20503e;background:linear-gradient(transparent 68%,#d6ecdf 68%)}code,pre{font: .94em/1.65 Consolas,monospace}code{background:#eaf0ed;padding:2px 4px;border-radius:4px}pre{background:#f0f4f2;border-left:3px solid #608778;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}pre code{background:none;padding:0;font-size:inherit}table{border-collapse:collapse;width:100%;margin:20px 0;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #bdcec6;padding:8px 12px}th{background:#e2f2e9;text-align:left}td{background:white}img{display:block;margin:auto;max-width:100%;height:auto}.pair,.choices,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair p{margin:0}.pair{margin:22px 0}.solo,.pair p{padding:8px;border:1px solid #cedad4;border-radius:12px;background:#fff}.solo{max-width:380px;margin:20px auto}.panel{padding:22px;border-radius:16px;border:1px solid #bfcec7;background:#fff;margin:18px 0}.panel h3{margin:0 0 10px}.tag,.sub{font-size:.88rem;color:#425f55}.tag{letter-spacing:.04em;font-weight:bold}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,input{font:inherit;accent-color:#28624f;cursor:pointer}button{line-height:1.5;color:#245341;background:white;border:1px solid #55766b;padding:9px 14px;min-height:44px;border-radius:9px;font-weight:bold}button:hover{background:#eff7f2}button[aria-pressed=true],button.go{color:white;background:#28624f}button:disabled{background:#e4ebe7;color:#586960;border-color:#a9b9b2;cursor:default}:focus-visible{outline:3px solid #37657a;outline-offset:3px}label{display:block;font-weight:bold}output{float:right;color:#215842}input[type=range]{width:100%;height:28px;margin:4px 0 0}.scene{background:#fafaf7;border:1px solid #bdcec6;border-radius:12px;padding:12px;min-width:0}.scene b{display:block;margin-bottom:8px}.stage{position:relative;display:flow-root;min-height:178px;background:#fcebd9;text-align:center;color:#283b37;font-weight:bold;font-size:14px}.prior{height:32px;line-height:32px;background:#e6f1f8;box-shadow:inset 0 0 0 1px #516d79}.parent{background:#e2f2e9;position:relative;outline:1.5px solid #28624f;outline-offset:-1.5px;padding-bottom:32px}.parent span{position:absolute;bottom:2px;left:0;right:0}.child{margin-inline:8%;height:38px;line-height:38px;outline:1.5px solid #28624f;outline-offset:-1.5px;background:white}.gap{position:absolute;top:32px;left:0;right:0;display:grid;place-content:center;font:700 14px/1.1 Consolas,monospace}.space{background:#fafaf7;position:absolute;bottom:0;left:0;right:0}.read{font-size:.93rem;font-weight:bold;line-height:1.6;margin-top:8px}.scene .sub{display:block;line-height:1.6}.cue{padding:12px 16px;background:#e6f1f8;border-radius:9px;margin:14px 0}.choices{gap:10px;margin:16px 0}.choices button{text-align:left;display:flex;align-items:center;gap:12px;font-size:.96rem}.choices i{font:700 1rem/1.5 Consolas,monospace}.answer{padding:16px;background:#e2f2e9;border-radius:10px;margin:14px 0}.again{background:#fcebd9}.answer p{margin:4px 0}.answer ul{margin:8px 0 0;padding-left:1.4em}.blank{border:1px dashed #789086;text-align:center;border-radius:10px;display:grid;place-content:center;padding:14px}.question{font-size:1.08rem;font-weight:bold;line-height:1.7;margin:16px 0 8px}.condition{display:flex;gap:8px;align-items:center;font-weight:bold;flex-wrap:wrap;font-size:.94rem}.outer{background:#e2f2e9;padding:8px 12px;border:1px solid #527468}.inner{display:inline-block;background:white;border:1px solid #527468;padding:3px 8px;margin-left:10px}.prev{background:#e6f1f8;border:1px solid #516d79;padding:6px 12px}.preview{margin:14px 0}.preview:empty{display:none}.preview .scene:only-child{grid-column:1/-1}.preview .stage{min-height:178px}.steps{margin-bottom:14px}.steps button{flex:1}.notes{margin-bottom:12px}.notes summary{cursor:pointer;color:#28624f;font-weight:bold}.notes p{font-size:.93rem}.choices button[aria-pressed=true] i::after{content:" ◀"}[hidden]{display:none!important}
-@media(max-width:700px){main{padding:18px 15px 45px}.pair,.choices,.two{grid-template-columns:minmax(0,1fr);gap:12px}.pair p{max-width:380px;margin:auto}.panel{padding:14px}.choices{gap:8px}.scene{padding:10px}td,th{padding:7px 5px;font-size:.9rem}h2{font-size:1.18rem;margin-top:34px}pre{font-size:.84rem;padding:10px}button{padding:8px 11px}.steps button{font-size:.92rem}.stage{min-height:178px}.bar{gap:8px}.pair p{width:100%}ul{padding-left:1.3em}} .preview .sub em{font-style:normal;font-weight:bold;font-size:1.04rem;background:#e6f1f8;padding:1px 4px;border-bottom:2px solid #28624f;color:#283b37;white-space:nowrap}.markInner{position:absolute;top:1px;left:8%;width:84%;background:#fcebd9;display:grid;place-items:center;font:700 14px/1 Consolas,monospace}.answer b{display:block}.answer b span{white-space:nowrap}</style></head><body>
-<main><header><span>導入　／　HTML・CSS　　5章 4節</span></header>
-<h1>親子の上マージンを比べる</h1><p>普通のブロック配置で、親と最初の子の上マージンが相殺する例です。親の上側に枠線やパディングはなく、子の前に文字もありません。前の要素のマージンは0です。</p><div class="panel" id="demo">
-<div class="row"><h3>親と子の上マージンを変えて試す</h3><button id="back">初期値に戻す</button></div>
-<p class="sub">0〜60pxまで、10pxずつ変更できます。まず子を40pxのままにして、親を動かしてみましょう。</p>
-<div class="two">
-<label>親の margin-top <output id="pv" for="p"></output><input id="p" type="range" min="0" max="60" step="10" value="0"></label>
-<label>子の margin-top <output id="cv" for="c"></output><input id="c" type="range" min="0" max="60" step="10" value="40"></label>
-</div>
-<pre id="code"></pre>
-<div class="two" id="scenes"></div>
-<div id="change" class="cue" aria-live="polite"></div>
-<div class="sub">外側は前の要素の下端から親の上端まで、内側は親の上端から子の上端までの距離です。薄いオレンジは余白を示す色です。箱の輪郭は補助線です。</div>
-</div>
-</main><script>
+<style>
+:root{color-scheme:light;--ink:#253b34;--muted:#47665b;--accent:#28624f;--line:#c5d6cf;--paper:#fafaf7;--parent:#e2f2e9;--previous:#e6f1f8;--gap:#fcebd9}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.7 "Yu Gothic UI","Meiryo",sans-serif;overflow-wrap:anywhere}
+body{margin:0}
+main{max-width:960px;margin:auto;padding:28px 24px 42px}
+header{border-bottom:2px solid var(--accent);padding-bottom:10px;color:var(--accent);font-size:.88rem;font-weight:700}
+h1{font-size:clamp(1.5rem,3.7vw,2.1rem);line-height:1.4;margin:24px 0 10px}
+h2{font-size:1.2rem;line-height:1.45;margin:0 0 14px}
+h3{font-size:1rem;margin:0 0 10px}
+p{margin:8px 0 14px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;margin-top:20px}
+.small{font-size:.9rem;color:var(--muted)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-head h2{margin:0}
+.controls,.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.control{min-width:0}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+output{color:var(--accent);font-size:1.12rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);cursor:pointer;margin:4px 0}
+.bounds{display:flex;justify-content:space-between;color:var(--muted);font-size:.83rem}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-size:.9rem;font-weight:700;color:var(--accent);background:#fff;border:1px solid #739487;min-height:44px;border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e2f2e9}
+button:focus-visible,input:focus-visible{outline:3px solid #346d89;outline-offset:3px}
+.code{margin:16px 0 0;padding:12px 14px;background:#f1f5f2;border-left:3px solid #608778;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:14px;height:14px;border:1px solid #667c71;border-radius:3px;display:inline-block}
+.prev-swatch{background:var(--previous)}.parent-swatch{background:var(--parent)}.gap-swatch{background:var(--gap)}
+.scene{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafaf7}
+.scene h3{color:var(--accent)}
+.stage{position:relative;display:flow-root;min-height:174px;background:white;color:var(--ink);text-align:center;font-weight:700;font-size:14px;border-radius:5px}
+.prior{position:relative;margin:0;height:32px;line-height:32px;background:var(--previous);box-shadow:inset 0 0 0 1px #516d79;z-index:1}
+.parent{position:relative;margin:0;padding:0 0 32px;background:var(--parent);outline:1.5px solid var(--accent);outline-offset:-1.5px;z-index:1}
+.child{margin:0 8%;height:38px;line-height:38px;outline:1.5px solid var(--accent);outline-offset:-1.5px;background:#fff}
+.parentLabel{position:absolute;bottom:3px;left:0;right:0;line-height:24px}
+.gap{position:absolute;top:32px;left:0;right:0;height:0;background:var(--gap);display:grid;place-items:center;overflow:hidden;font:700 14px/1.1 Consolas,monospace}
+.measure{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:.88rem;line-height:1.5}
+.measure dt{color:var(--muted)}.measure dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.measure dd.emph{color:var(--accent);font-size:1.05rem}
+.summary{background:#e6f1f8;border-radius:8px;padding:12px 14px;margin:14px 0 0}
+.summary p{margin:0}.summary p+p{margin-top:6px}
+.terms{font-size:.86rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:680px){main{padding:16px 14px 32px}.panel{padding:14px}.controls,.comparison{grid-template-columns:minmax(0,1fr);gap:12px}.scene{padding:10px}.buttons{gap:6px}button{padding:7px 10px}.code{font-size:13px}.panel-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header>導入／HTML・CSS　5章4節</header>
+<h1>親子の上マージンを比べる</h1>
+<p>親の上に枠線・パディングがなく、最初の子の前に文字の行がない通常のブロック配置です。前の要素のマージンは0です。</p>
+<section class="panel" id="demo" aria-labelledby="controlTitle">
+  <div class="panel-head"><h2 id="controlTitle">親と子の上マージンを変える</h2><button type="button" id="reset">初期値に戻す</button></div>
+  <p class="small">0〜60pxの範囲で1pxずつ変更できます。まず子を40pxに固定し、親を増やしてみてください。</p>
+  <div class="controls">
+    <div class="control">
+      <label for="p">親の margin-top <output id="pv" for="p">0px</output></label>
+      <input id="p" type="range" min="0" max="60" step="1" value="0" aria-label="親の上マージン">
+      <div class="bounds"><span>0px</span><span>60px</span></div>
+    </div>
+    <div class="control">
+      <label for="c">子の margin-top <output id="cv" for="c">40px</output></label>
+      <input id="c" type="range" min="0" max="60" step="1" value="40" aria-label="子の上マージン">
+      <div class="bounds"><span>0px</span><span>60px</span></div>
+    </div>
+  </div>
+  <div class="buttons" aria-label="比較する例">
+    <button type="button" data-p="0" data-c="40">親0・子40</button>
+    <button type="button" data-p="20" data-c="40">親20・子40</button>
+    <button type="button" data-p="40" data-c="40">親40・子40</button>
+    <button type="button" data-p="41" data-c="40">親41・子40</button>
+    <button type="button" data-p="60" data-c="40">親60・子40</button>
+  </div>
+  <pre class="code" id="code" aria-label="現在適用しているCSS"></pre>
+</section>
+<section class="panel" aria-labelledby="compareTitle">
+  <h2 id="compareTitle">初期値と変更後を比較する</h2>
+  <div class="legend"><span><i class="swatch prev-swatch"></i>前の要素</span><span><i class="swatch parent-swatch"></i>親</span><span><i class="swatch gap-swatch"></i>外側の距離（説明用の色）</span></div>
+  <div class="comparison" id="scenes"></div>
+  <div class="summary" aria-live="polite" aria-atomic="true"><p id="change"></p><p id="computed"></p></div>
+  <p class="terms">外側＝前の要素の下端から親の上端まで。内側＝親の上端から子の上端まで。全体＝前の要素の下端から子の上端まで。輪郭は補助線で、CSSのborderではありません。実際の距離はブラウザの要素座標から測っています。</p>
+</section>
+</main>
+<script>
 "use strict";
-const el=id=>document.getElementById(id);
-function scene(root,title,p,c,pred){
-const box=document.createElement('div');box.className='scene';
-box.innerHTML='<b>'+title+'</b><div class="stage"><div class="prior">前の要素</div><div class="parent"><div class="child">子</div><span>親</span></div><div class="gap"></div><div class="space"></div></div><div class="read"></div><span class="sub"></span>';
-root.append(box);
-const get=s=>box.querySelector('.'+s),parent=get('parent'),child=get('child'),rect=n=>get(n).getBoundingClientRect();
-if(pred){
-parent.style.marginTop=pred[0]+'px';
-parent.style.paddingTop=pred[1]+'px';
-if(pred[1]){
-const mark=document.createElement('div');mark.className='markInner';mark.style.height=(pred[1]-2)+'px';mark.textContent=pred[1]+'px';parent.append(mark);
+const $=id=>document.getElementById(id);
+const clamp=value=> {const n=Number(value);return Number.isFinite(n)?Math.min(60,Math.max(0,Math.round(n))):0;};
+const px=n=>n+'px';
+function createScene(title,p,c){
+  const scene=document.createElement('div');
+  scene.className='scene';
+  scene.innerHTML='<h3></h3><div class="stage"><div class="prior">前の要素</div><div class="parent"><div class="child">子</div><span class="parentLabel">親</span></div><div class="gap" aria-hidden="true"></div></div><dl class="measure"><dt>親の計算済み margin-top</dt><dd data-key="pm"></dd><dt>子の計算済み margin-top</dt><dd data-key="cm"></dd><dt>前 → 親（外側）</dt><dd class="emph" data-key="outer"></dd><dt>親 → 子（内側）</dt><dd class="emph" data-key="inner"></dd><dt>前 → 子（全体）</dt><dd data-key="total"></dd></dl>';
+  scene.querySelector('h3').textContent=title;
+  const prior=scene.querySelector('.prior'),parent=scene.querySelector('.parent'),child=scene.querySelector('.child');
+  parent.style.marginTop=px(p);child.style.marginTop=px(c);
+  $('scenes').append(scene);
+  const a=prior.getBoundingClientRect(),b=parent.getBoundingClientRect(),d=child.getBoundingClientRect();
+  const outer=Math.round(b.top-a.bottom),inner=Math.round(d.top-b.top),total=Math.round(d.top-a.bottom);
+  const pm=getComputedStyle(parent).marginTop,cm=getComputedStyle(child).marginTop;
+  const gap=scene.querySelector('.gap');gap.style.height=px(outer);gap.textContent=outer>=18?px(outer):'';
+  const values={pm,cm,outer:px(outer),inner:px(inner),total:px(total)};
+  for(const key of Object.keys(values))scene.querySelector('[data-key="'+key+'"]').textContent=values[key];
+  Object.assign(scene.dataset,{p,c,pm,cm,outer,inner,total});
+  return {pm,cm,outer,inner,total};
 }
-}else{
-parent.style.marginTop=p+'px';child.style.marginTop=c+'px';
+function render(){
+  const p=clamp($('p').value),c=clamp($('c').value);
+  $('p').value=p;$('c').value=c;$('pv').textContent=px(p);$('cv').textContent=px(c);
+  $('code').textContent='.parent { margin-top: '+px(p)+'; }\n.child  { margin-top: '+px(c)+'; }';
+  $('scenes').replaceChildren();
+  const base=createScene('初期値の実測（親0・子40）',0,40);
+  const now=createScene('現在の実測（親'+p+'・子'+c+'）',p,c);
+  const diff=now.outer-base.outer;
+  const moved=diff===0?'親と子の上端は初期位置と同じです。':'初期位置から親と子がそろって'+Math.abs(diff)+'px'+(diff>0?'下がりました。':'上がりました。');
+  $('change').textContent='外側 = max('+p+'px, '+c+'px) = '+px(now.outer)+'。'+moved;
+  $('computed').textContent='個々の計算済みの値は親 '+now.pm+'、子 '+now.cm+'。親子の上端の差は '+px(now.inner)+' です。';
+  document.querySelectorAll('[data-p][data-c]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(Number(b.dataset.p)===p&&Number(b.dataset.c)===c));});
 }
-const outer=Math.round(rect('parent').top-rect('prior').bottom),inner=Math.round(rect('child').top-rect('parent').top);
-const gap=get('gap');gap.style.height=outer+'px';if(outer>=20)gap.textContent=outer+'px';
-get('space').style.top=(rect('parent').bottom-rect('stage').top)+'px';
-get('read').textContent='外側 '+outer+'px ／ 内側 '+inner+'px';
-get('sub').textContent=(pred?'予想した指定値':'CSSの指定値')+'　親 '+p+'px・子 '+c+'px';
-box.dataset.out=outer;box.dataset.inside=inner;
-return outer;
-}
-function demo(){
-const p=Number(el('p').value),c=Number(el('c').value);
-el('pv').textContent=p+'px';el('cv').textContent=c+'px';
-el('code').textContent='.parent { margin-top: '+(p?p+'px':'0')+'; }\n.child  { margin-top: '+(c?c+'px':'0')+'; }';
-const root=el('scenes');root.replaceChildren();
-const first=scene(root,'初期値での実測',0,40);
-const now=scene(root,'現在の実測',p,c);
-const diff=now-first;
-el('change').textContent='親の上の余白は'+now+'pxです。'+(diff===0?'親と子の位置は初期状態と同じです。':'初期状態から親と子が一緒に'+Math.abs(diff)+'px'+(diff>0?'下がりました。':'上がりました。'))+' 親と子の上端はそろっています。';
-}
-for(const id of ['p','c'])el(id).oninput=demo;
-el('back').onclick=()=>{el('p').value=0;el('c').value=40;demo()};demo();
-</script></body></html>
+function setValues(p,c){$('p').value=clamp(p);$('c').value=clamp(c);render();}
+$('p').addEventListener('input',render);$('c').addEventListener('input',render);
+$('reset').addEventListener('click',()=>setValues(0,40));
+document.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>setValues(b.dataset.p,b.dataset.c)));
+render();
+</script>
+</body></html>
