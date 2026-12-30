@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 360 520" role="img" aria-labelledby="title desc">
+  <title id="title">親子の上マージンを比較する</title>
+  <desc id="desc">親の上マージン20px、子の上マージン40px。通常のブロック配置では相殺して親と子の上端が40px。Flex・Gridでは親の上端が20px、子の上端が60px。</desc>
+  <defs>
+    <style>
+      text { font-family: "Yu Gothic", Meiryo, system-ui, sans-serif; fill: #283B37; }
+      .heading { font-size: 15px; font-weight: 700; }
+      .sub { font-size: 12px; }
+      .label { font-size: 12px; font-weight: 600; }
+      .measure { font-size: 14px; font-weight: 700; fill: #28624F; }
+      .note { font-size: 10.5px; }
+      .parent { fill: #FAFAF7; stroke: #677C74; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .previous { fill: #E6F1F8; stroke: #6E8C9B; stroke-width: 1.2; }
+      .child { fill: #E2F2E9; stroke: #639279; stroke-width: 1.2; }
+      .space { fill: #FCEBD9; }
+      .dimension { stroke: #28624F; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="360" height="520" fill="#FAFAF7"/>
+  <rect x="10" y="10" width="340" height="226" rx="10" fill="#fff" stroke="#D3DEDA"/>
+  <text x="22" y="35" class="heading">通常のブロック配置</text>
+  <text x="22" y="53" class="sub">max(20px, 40px) = 40px</text>
+  <rect x="32" y="66" width="210" height="32" rx="2" class="previous"/>
+  <text x="137" y="86" text-anchor="middle" class="label">前の要素</text>
+  <rect x="32" y="98" width="210" height="40" class="space"/>
+  <text x="137" y="122" text-anchor="middle" class="label">相殺結果 40px</text>
+  <rect x="32" y="138" width="210" height="76" class="parent"/>
+  <rect x="48" y="138" width="178" height="36" rx="2" class="child"/>
+  <text x="137" y="160" text-anchor="middle" class="label">子要素</text>
+  <text x="137" y="190" text-anchor="middle" class="label">親と子の上端が一致</text>
+  <text x="137" y="204" text-anchor="middle" class="sub">親 → 子：0px</text>
+  <path d="M256 98h18m-9 0v40m-9 0h18" class="dimension"/>
+  <text x="280" y="115" class="note">前 → 子</text>
+  <text x="280" y="132" class="measure">40px</text>
+
+  <rect x="10" y="246" width="340" height="246" rx="10" fill="#fff" stroke="#D3DEDA"/>
+  <text x="22" y="271" class="heading">縦方向のFlex・1列のGrid</text>
+  <text x="22" y="289" class="sub">20px + 40px = 60px</text>
+  <rect x="32" y="302" width="210" height="32" rx="2" class="previous"/>
+  <text x="137" y="322" text-anchor="middle" class="label">前の要素</text>
+  <rect x="32" y="334" width="210" height="20" class="space"/>
+  <text x="137" y="348" text-anchor="middle" class="label">親の上margin 20px</text>
+  <rect x="32" y="354" width="210" height="116" class="parent"/>
+  <rect x="48" y="354" width="178" height="40" class="space"/>
+  <text x="137" y="378" text-anchor="middle" class="label">子の上margin 40px</text>
+  <rect x="48" y="394" width="178" height="36" rx="2" class="child"/>
+  <text x="137" y="416" text-anchor="middle" class="label">子要素</text>
+  <text x="137" y="450" text-anchor="middle" class="label">親要素</text>
+  <path d="M256 334h18m-9 0v60m-9 0h18" class="dimension"/>
+  <text x="280" y="363" class="note">前 → 子</text>
+  <text x="280" y="381" class="measure">60px</text>
+  <text x="22" y="508" class="note">オレンジ：説明用の余白　破線：親の範囲（borderではない）</text>
+</svg>
