@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="972" viewBox="0 0 360 486" role="img" aria-labelledby="title desc">
+  <title id="title">兄弟要素のマージンの比較</title>
+  <desc id="desc">Aの下マージンが40px、Bの上マージンが30px。通常のブロック配置では相殺して間隔40px。縦方向のFlex・1列Gridでは別々に作用して70px。模式図。</desc>
+  <defs>
+    <style>
+      text {font-family:"Yu Gothic",Meiryo,sans-serif; fill:#253449}
+      .head {font-size:15px;font-weight:bold}
+      .label {font-size:12px;font-weight:bold}
+      .detail {font-size:11px}
+      .measure {font-size:12px;font-weight:bold;fill:#87501f}
+    </style>
+  </defs>
+  <rect width="360" height="486" fill="#fff"/>
+  <rect x="10" y="10" width="340" height="216" rx="10" fill="#f6f8fa" stroke="#d6dde5"/>
+  <text x="22" y="35" class="head">通常のブロック配置</text>
+  <text x="22" y="52" class="detail">max(40px, 30px) = 40px</text>
+  <rect x="35" y="66" width="218" height="38" rx="3" fill="#cfe4ff" stroke="#315fa0"/>
+  <text x="144" y="90" text-anchor="middle" class="label">A</text>
+  <rect x="35" y="104" width="218" height="40" fill="#f9cc9d"/>
+  <text x="144" y="129" text-anchor="middle" class="label">相殺結果 40px</text>
+  <rect x="35" y="144" width="218" height="38" rx="3" fill="#f8cfd6" stroke="#c93030"/>
+  <text x="144" y="168" text-anchor="middle" class="label">B</text>
+  <path d="M265 104h25m-12 0v40m-13 0h25" fill="none" stroke="#87501f" stroke-width="1.5"/>
+  <text x="295" y="128" class="measure">40px</text>
+  <text x="22" y="208" class="detail">Aの下40pxとBの上30pxが一つにまとまる</text>
+  <rect x="10" y="236" width="340" height="240" rx="10" fill="#f6f8fa" stroke="#d6dde5"/>
+  <text x="22" y="261" class="head">縦のFlex・1列のGrid</text>
+  <text x="22" y="278" class="detail">40px + 30px = 70px</text>
+  <rect x="35" y="292" width="218" height="38" rx="3" fill="#cfe4ff" stroke="#315fa0"/>
+  <text x="144" y="316" text-anchor="middle" class="label">A</text>
+  <rect x="35" y="330" width="218" height="40" fill="#f9cc9d"/>
+  <text x="144" y="355" text-anchor="middle" class="label">Aの下margin 40px</text>
+  <rect x="35" y="370" width="218" height="30" fill="#ffe5bd"/>
+  <path d="M35 370H253" stroke="#bd8d56" stroke-dasharray="3 3"/>
+  <text x="144" y="389" text-anchor="middle" class="label">Bの上margin 30px</text>
+  <rect x="35" y="400" width="218" height="38" rx="3" fill="#f8cfd6" stroke="#c93030"/>
+  <text x="144" y="424" text-anchor="middle" class="label">B</text>
+  <path d="M265 330h25m-12 0v70m-13 0h25" fill="none" stroke="#87501f" stroke-width="1.5"/>
+  <text x="295" y="369" class="measure">70px</text>
+  <text x="22" y="461" class="detail">2つのマージンが別々に作用する</text>
+</svg>

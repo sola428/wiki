@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-5-6｜Flex・Gridとマージン相殺</title>
+<style>
+:root{color-scheme:light;--ink:#203047;--muted:#52647a;--line:#d6dee8;--paper:#f2f5f9;--card:#fff;--accent:#215caa;--blue:#cfe4ff;--pink:#f8cfd6;--orange:#f9cc9d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Yu Gothic","Meiryo",system-ui,sans-serif}
+main{max-width:1150px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.3;margin:0 0 8px}h2{font-size:21px;line-height:1.45;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}p{margin:6px 0 14px}
+.intro{color:var(--muted);max-width:780px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}nav a{color:var(--accent);padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:white;text-decoration:none}
+section{scroll-margin-top:10px;background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 8px #24304708}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:13px 18px;align-items:end;background:#f5f8fc;border:1px solid var(--line);padding:14px;border-radius:9px;margin:15px 0}
+.control{min-width:0}.control label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700;font-size:14px}.control output{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.control input{width:100%;accent-color:var(--accent);display:block;margin:5px 0 2px}button{font:inherit;cursor:pointer;padding:7px 12px;border:1px solid #aab9ca;border-radius:7px;background:white;color:var(--ink);font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7bb4ff;outline-offset:3px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin:8px 0 12px}.key{display:inline-flex;align-items:center;gap:5px}.dot{width:14px;height:14px;display:inline-block;border:1px solid #8290a0;border-radius:3px}.dot.prev{background:var(--blue)}.dot.child{background:var(--pink)}.dot.parent{background:#e9edf2;outline:1px solid #666;outline-offset:1px}.dot.a{background:var(--blue)}.dot.b{background:var(--pink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.panel{padding:12px;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;background:#fbfcfe}.panel .mode{color:var(--muted);font-size:12px;margin:0 0 9px}.stage{display:flow-root;min-height:255px;border:1px solid #dfe5eb;border-radius:6px;padding:10px;background:#fff;overflow:visible}.previous{margin:0;height:32px;background:var(--blue);color:#244b7c;display:grid;place-items:center;font-size:12px;box-sizing:border-box}.parent-box{background:#e9edf2;outline:1px solid #777;min-height:74px;border:0;padding:0;margin:0;gap:0;position:relative}.parent-box .kid{width:75%;height:44px;background:var(--pink);color:#892637;display:grid;place-items:center;margin:0;font-size:12px;box-sizing:border-box}.flex .parent-box{display:flex;flex-direction:column;align-items:flex-start}.grid .parent-box{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start}.block .parent-box{display:block}
+.metrics{margin:10px 0 5px;padding:0}.metrics div{display:flex;justify-content:space-between;align-items:baseline;gap:5px;margin:4px 0;border-bottom:1px solid #e4eaf1;padding:3px 0}.metrics dt{font-size:12px;color:var(--muted)}.metrics dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.metrics .total dd{color:#174c92;font-size:20px}
+.code{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 0;background:#f1f5f9;border-radius:6px;padding:9px;color:#263c58;font:12px/1.45 Consolas,monospace;flex:1}
+.sibstage{min-height:260px}.siblings-box{margin:0;padding:0;border:0;gap:0;outline:1px solid #777;background:#e9edf2}.siblings-box .item{margin:0;width:75%;height:36px;display:grid;place-items:center;font-size:12px}.siblings-box .a{background:var(--blue);color:#244b7c}.siblings-box .b{background:var(--pink);color:#892637}.flex .siblings-box{display:flex;flex-direction:column;align-items:flex-start}.grid .siblings-box{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start}.block .siblings-box{display:block}
+.note{background:#f7f8fa;border-left:3px solid #7c8897;padding:10px 12px;margin:15px 0 0;font-size:13px;color:var(--muted)}.result{display:flex;gap:6px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.result strong{font-size:22px;color:#174c92;font-variant-numeric:tabular-nums}
+@media(max-width:760px){main{padding:18px 12px 34px}section{padding:15px}.trio{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1;justify-self:start}.stage,.sibstage{min-height:0;padding:10px 10px 22px}.panel{padding:12px}.panel .mode{margin-bottom:7px}.panel .code{flex:none}}
+@media(max-width:370px){.controls{grid-template-columns:1fr}.controls button{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Flex・Gridではマージン相殺が起こらない</h1>
+<p class="intro">同じマージンを3つの配置で比べます。数値は実際のCSSレイアウトから測定しています。</p>
+<nav aria-label="実演の目次"><a href="#parent">親子の上マージン</a><a href="#siblings">兄弟の上下マージン</a></nav>
+</header>
+<section id="parent">
+<h2>親子の上マージン</h2>
+<p>前の要素の下端を基準に、親と最初の子の上端を測ります。親のpaddingとborderは0です。</p>
+<div class="controls">
+  <div class="control"><label for="pMargin">親の margin-top <output id="pValue" for="pMargin">20px</output></label><input type="range" min="0" max="80" step="1" value="20" id="pMargin"></div>
+  <div class="control"><label for="cMargin">子の margin-top <output id="cValue" for="cMargin">40px</output></label><input type="range" min="0" max="80" step="1" value="40" id="cMargin"></div>
+  <button id="resetParent" type="button">初期値に戻す</button>
+</div>
+<div class="legend"><span class="key"><i class="dot prev"></i>前の要素</span><span class="key"><i class="dot parent"></i>親の範囲（outline）</span><span class="key"><i class="dot child"></i>子要素</span></div>
+<div class="trio" id="parentPanels"></div>
+<p class="note">灰色の輪郭は範囲を見やすくするoutlineです。borderではないため、マージン相殺を妨げません。子の上マージンが0pxのとき、位置が一致して見えても、Flex・Gridのアイテムで相殺が起きているわけではありません。</p>
+</section>
+<section id="siblings">
+<h2>兄弟の上下マージン</h2>
+<p>Aの下端からBの上端までを測ります。ほかのマージンやgapは0pxです。</p>
+<div class="controls">
+  <div class="control"><label for="aMargin">Aの margin-bottom <output id="aValue" for="aMargin">40px</output></label><input type="range" min="0" max="80" step="1" value="40" id="aMargin"></div>
+  <div class="control"><label for="bMargin">Bの margin-top <output id="bValue" for="bMargin">30px</output></label><input type="range" min="0" max="80" step="1" value="30" id="bMargin"></div>
+  <button id="resetSiblings" type="button">初期値に戻す</button>
+</div>
+<div class="legend"><span class="key"><i class="dot a"></i>A</span><span class="key"><i class="dot b"></i>B</span><span class="key"><i class="dot parent"></i>親の範囲（outline）</span></div>
+<div class="trio" id="siblingPanels"></div>
+<p class="note">Flexは縦方向、Gridは1列です。アイテムが縦に並ぶ条件で、2つのマージンが別々に作用するかを比べます。</p>
+</section>
+<section>
+<h2>外側と内側は別</h2>
+<p>Flex・Gridの直下のアイテム同士や、コンテナとアイテムの間では相殺しません。<strong>コンテナ自身の外側のマージン</strong>は、コンテナの外側で参加している配置によって相殺することがあります。</p>
+</section>
+</main>
+<script>
+'use strict';
+const modes=[
+  {key:'block',name:'通常のブロック配置',detail:'上マージンを相殺する条件',css:'display: block;'},
+  {key:'flex',name:'縦方向のFlex',detail:'アイテムのマージンは相殺しない',css:'display: flex;\n  flex-direction: column;'},
+  {key:'grid',name:'1列のGrid',detail:'アイテムのマージンは相殺しない',css:'display: grid;'}
+];
+const $=id=>document.getElementById(id);
+const parentPanels=$('parentPanels'), siblingPanels=$('siblingPanels');
+for(const m of modes){
+  const p=document.createElement('article');p.className='panel '+m.key;p.dataset.mode=m.key;
+  p.innerHTML='<h3>'+m.name+'</h3><p class="mode">'+m.detail+'</p><div class="stage"><div class="previous">前の要素</div><div class="parent-box"><div class="kid">子要素</div></div></div><dl class="metrics"><div><dt>前 → 親（外側）</dt><dd class="outer"></dd></div><div><dt>親 → 子（内側）</dt><dd class="inner"></dd></div><div class="total"><dt>前 → 子（全体）</dt><dd class="total-val"></dd></div></dl><pre class="code"></pre>';
+  parentPanels.append(p);
+  const s=document.createElement('article');s.className='panel '+m.key;s.dataset.mode=m.key;
+  s.innerHTML='<h3>'+m.name+'</h3><p class="mode">'+m.detail+'</p><div class="stage sibstage"><div class="siblings-box"><div class="item a">A</div><div class="item b">B</div></div></div><div class="result"><span>Aの下端 → Bの上端</span><strong class="gap-val"></strong></div><pre class="code"></pre>';
+  siblingPanels.append(s);
+}
+const val=id=>Number($(id).value);
+const px=x=>Math.round(x*100)/100+'px';
+function updateParent(){
+  const p=val('pMargin'),c=val('cMargin');
+  $('pValue').value=p+'px';$('cValue').value=c+'px';
+  for(const [i,panel] of Array.from(parentPanels.children).entries()){
+    const prev=panel.querySelector('.previous'), par=panel.querySelector('.parent-box'), child=panel.querySelector('.kid');
+    par.style.marginTop=p+'px';child.style.marginTop=c+'px';
+    const a=prev.getBoundingClientRect(),b=par.getBoundingClientRect(),d=child.getBoundingClientRect();
+    panel.querySelector('.outer').textContent=px(b.top-a.bottom);
+    panel.querySelector('.inner').textContent=px(d.top-b.top);
+    panel.querySelector('.total-val').textContent=px(d.top-a.bottom);
+    panel.querySelector('.code').textContent='.parent {\n  '+modes[i].css+'\n  margin-top: '+p+'px;\n}\n.child {\n  margin-top: '+c+'px;\n}';
+  }
+}
+function updateSiblings(){
+  const a=val('aMargin'),b=val('bMargin');
+  $('aValue').value=a+'px';$('bValue').value=b+'px';
+  for(const [i,panel] of Array.from(siblingPanels.children).entries()){
+    const first=panel.querySelector('.a'),second=panel.querySelector('.b');
+    first.style.marginBottom=a+'px';second.style.marginTop=b+'px';
+    const gap=second.getBoundingClientRect().top-first.getBoundingClientRect().bottom;
+    panel.querySelector('.gap-val').textContent=px(gap);
+    panel.querySelector('.code').textContent='.parent {\n  '+modes[i].css+'\n}\n.a {\n  margin-bottom: '+a+'px;\n}\n.b {\n  margin-top: '+b+'px;\n}';
+  }
+}
+for(const id of ['pMargin','cMargin'])$(id).addEventListener('input',updateParent);
+for(const id of ['aMargin','bMargin'])$(id).addEventListener('input',updateSiblings);
+$('resetParent').addEventListener('click',()=>{$('pMargin').value=20;$('cMargin').value=40;updateParent()});
+$('resetSiblings').addEventListener('click',()=>{$('aMargin').value=40;$('bMargin').value=30;updateSiblings()});
+updateParent();updateSiblings();
+window.addEventListener('resize',()=>{updateParent();updateSiblings()});
+</script>
+</body>
+</html>
