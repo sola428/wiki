@@ -15,7 +15,7 @@
 
 ## 登録と件数
 
-一覧確認日：2027-01-01。登録29件・暫定0件・概成7件。暫定と概成は登録HTMLの内数として表示する。
+一覧確認日：2027-01-02。登録30件・暫定0件・概成8件。暫定と概成は登録HTMLの内数として表示する。
 
 | HTMLファイル | タイトル・対象記事 | r・再整理状態 | 版の扱い（暫定・概成など） | 更新・確認内容と未確認事項 | 更新決定日 | 反映日 | 整理元 | 取り込み担当 | 本人確認 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,8 @@
 | [01_05_08_positive-margin-y.html](../../07_実演/html-css/01_05_08_positive-margin-y.html) | 正のmarginと後続のY座標｜実演／[正のmarginと、後続に反映されるY座標](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/08_正のmarginと後続のY座標.md) | r未登録・状態未指定 | 概成 | Chromeの375px幅・1280px幅で各486通りの指定とリセットを確認。相殺後の間隔と各箱の上端が計算と一致（[u076](./01_ファイル一覧%28Codex用%29.md#更新と確認の記録)） | 2027-01-01 | 2027-01-01 | ChatGPT | Codex | 未確認 |
 | [01_05_09_mixed-margin-collapse.html](../../07_実演/html-css/01_05_09_mixed-margin-collapse.html) | 負のmarginを含むマージン相殺｜実演／[負のmarginを含むマージン相殺](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/09_負のmarginを含むマージン相殺.md) | r未登録・状態未指定 | 概成 | Chromeの375px幅・1280px幅で各400通りの指定、5つの例、範囲外の入力とリセットを確認。相殺後の間隔が計算と一致（[u077](./01_ファイル一覧%28Codex用%29.md#更新と確認の記録)） | 2027-01-01 | 2027-01-01 | ChatGPT | Codex | 未確認 |
 | [01_05_10_negative-margin-collapse.html](../../07_実演/html-css/01_05_10_negative-margin-collapse.html) | 負のmargin同士のマージン相殺｜実演／[負のmargin同士のマージン相殺](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/10_負のmargin同士のマージン相殺.md) | r未登録・状態未指定 | 提供版 | Chromeの375px幅・1280px幅でスライダー全13段階と4つのボタンを確認。重なる範囲と移動量が実測値に一致（[u078](./01_ファイル一覧%28Codex用%29.md#更新と確認の記録)） | 2027-01-01 | 2027-01-01 | 不明 | Codex | 未確認 |
-| [01_05_11_padding-negative-margin.html](../../07_実演/html-css/01_05_11_padding-negative-margin.html) | paddingと負のmarginによる位置調整｜実演／[paddingと負のmarginによる位置調整](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/11_paddingと負のmarginによる位置調整.md) | r未登録・状態未指定 | 提供版 | Chromeの375px幅・1280px幅で前の要素の下marginと子の上marginの組み合わせ全32通りを確認。親と前の要素からの距離が計算どおりで、子と見出しの間隔は60pxを維持（[u079](./01_ファイル一覧%28Codex用%29.md#更新と確認の記録)） | 2027-01-01 | 2027-01-01 | 不明 | Codex | 未確認 |
+| [01_05_11_padding-negative-margin.html](../../07_実演/html-css/01_05_11_padding-negative-margin.html) | paddingと負のmarginによる位置調整｜実演／[paddingと負のmarginによる位置調整](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/11_paddingと負のmarginによる位置調整.md) | r未登録・状態未指定 | 提供版 | 旧版（第11節の参照はu080で整理版へ変更）。Chromeの375px幅・1280px幅で前の要素の下marginと子の上marginの組み合わせ全32通りを確認。親と前の要素からの距離が計算どおりで、子と見出しの間隔は60pxを維持（[u079](./01_ファイル一覧%28Codex用%29.md#更新と確認の記録)） | 2027-01-01 | 2027-01-01 | 不明 | Codex | 未確認 |
+| [01_05_11_padding-negative-margin-v2.html](../../07_実演/html-css/01_05_11_padding-negative-margin-v2.html) | paddingと負のmarginによる位置調整｜実演／[paddingと負のmarginによる位置調整](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/11_paddingと負のmarginによる位置調整.md) | r未登録・状態未指定 | 概成 | 整理版で計算式・比較・リセットを追加（[u080](./01_ファイル一覧%28Codex用%29.md#更新と確認の記録)） | 2027-01-02 | 2027-01-02 | ChatGPT | Codex | 未確認 |
 | [02_17_17_decoration-lines.html](../../07_実演/html-css/02_17_17_decoration-lines.html) | 装飾線の実装比較／[装飾線の実装方法の使い分け](../../02_基礎/01_HTML・CSS/17_UI部品の実装判断/17_装飾線の実装方法の使い分け.md) | r未登録・状態未指定 | 提供版。暫定・概成の指定なし | 高さ60px・余白20px・右下の位置を本文と同期。XML・JavaScript構文・参照・差分を確認。ChromeでSVGの原寸・343pxとデモの1280px・391pxを確認し、寸法・操作は正常。SPのフッターは比較領域内の横スクロールで閲覧する。公開用同期は未実施。 | 2026-12-20 | 2026-12-20 | — | — | — |
 | [02_17_18_footer-separator.html](../../07_実演/html-css/02_17_18_footer-separator.html) | フッターの縦線：borderと疑似要素／[フッターの縦線をborderか疑似要素で作る](../../02_基礎/01_HTML・CSS/17_UI部品の実装判断/18_フッターの縦線をborderか疑似要素で作る.md) | r未登録・状態未指定 | 提供版。暫定・概成の指定なし | 初期行高・疑似要素30px、gap60px、クラス名list/itemへ同期。XML・JavaScript構文・参照・差分を確認。ChromeでSVGの原寸・343pxとデモの1280px・391pxを確認し、寸法・操作は正常。SPのフッターは比較領域内の横スクロールで閲覧する。公開用同期は未実施。 | 2026-12-20 | 2026-12-20 | — | — | — |
 | [02_08_07_anchor-inline.html](../../07_実演/html-css/02_08_07_anchor-inline.html) | aタグのインラインボックス｜検証デモ／[07_display_blockの画像とラインボックス](../../02_基礎/01_HTML・CSS/08_インラインと行の仕組み/07_display_blockの画像とラインボックス.md) | r未登録・状態未指定 | 提供版。暫定・概成の指定なし | 提供版の構成・説明を保持し、aの文字サイズを30px、補助クラス名をrectsへ統一。JavaScript構文と相対参照を確認。実画面の表示・操作と公開用同期は未実施。 | 2026-12-16 | 2026-12-16 | — | — | — |
@@ -48,6 +49,10 @@
 | [02_09_09_rotate-direction.html](../../07_%E5%AE%9F%E6%BC%94/html-css/02_09_09_rotate-direction.html) | rotate()の回転方向／[transformの種類と順序を実演で確認する](../../02_%E5%9F%BA%E7%A4%8E/01_HTML%E3%83%BBCSS/09_%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88/09_transform%E3%81%AE%E7%A8%AE%E9%A1%9E%E3%81%A8%E9%A0%86%E5%BA%8F%E3%82%92%E5%AE%9F%E6%BC%94%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B.md) | r未登録・状態未指定 | 提供版と内容同一。暫定・概成の指定なし | 提供版で391px幅・1280px幅の0〜360度722状態と角度ボタン16回を確認。横はみ出し・JavaScriptエラーなし。配置後の内容一致を確認。SVGによる模式図として扱い、実際のCSS回転の検証と区別。公開用同期は未実施。 | 2026-12-09 | 2026-12-09 | — | — | — |
 
 ## 更新・確認記録
+
+### 2027-01-02　paddingと負のmarginによる位置調整（整理版）
+
+u080で[01_05_11_padding-negative-margin-v2.html](../../07_実演/html-css/01_05_11_padding-negative-margin-v2.html)を概成として登録し、[paddingと負のmarginによる位置調整](../../01_導入/01_HTML・CSS/05_ボックスとdisplay/11_paddingと負のmarginによる位置調整.md)の参照を更新した。旧版は保持した。
 
 ### 2027-01-01　paddingと負のmarginによる位置調整
 

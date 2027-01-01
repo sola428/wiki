@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="526" viewBox="0 0 420 526" role="img" aria-labelledby="title desc">
+  <title id="title">前の要素の下端から子の上端までの位置を計算する</title>
+  <desc id="desc">前の要素の下端を0pxとし、前の要素の下margin250pxで親の上端は250pxになる。親のpadding-top100pxにより子の通常位置は350px。負の上margin150pxで子の上端は200pxに移り、親の上端より50px上にはみ出す。縦寸法は同じ尺度で示す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#28624F" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="420" height="526" rx="10" fill="#FAFAF7"/>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" fill="#283B37">
+    <!-- 1 CSS px = 0.8 SVG unit: 0 at y64, 200 at y224, 250 at y264, 350 at y344. -->
+    <rect x="18" y="18" width="185" height="46" rx="4" fill="#E7ECEC" stroke="#526763" stroke-width="1.5"/>
+    <text x="110.5" y="47" text-anchor="middle" font-size="17" font-weight="700">前の要素</text>
+    <rect x="18" y="64" width="185" height="200" fill="#FCEBD9"/>
+    <text x="110.5" y="137" text-anchor="middle" font-size="16" font-weight="700">前の下margin</text>
+    <text x="110.5" y="163" text-anchor="middle" font-size="21" font-weight="700">250px</text>
+    <rect x="18" y="264" width="185" height="158" fill="#F1F5F2"/>
+    <rect x="18" y="264" width="185" height="80" fill="#E2F2E9"/>
+    <path d="M18 422V264H203V422" fill="none" stroke="#536A61" stroke-width="2"/>
+    <text x="110.5" y="311" text-anchor="middle" font-size="15" font-weight="700">親の上padding</text>
+    <text x="110.5" y="332" text-anchor="middle" font-size="18" font-weight="700">100px</text>
+    <rect x="39" y="344" width="143" height="64" rx="4" fill="#FAFAF7" fill-opacity=".65" stroke="#526763" stroke-dasharray="5 4" stroke-width="1.7"/>
+    <text x="110.5" y="370" text-anchor="middle" font-weight="700" font-size="16">子の通常位置</text>
+    <text x="110.5" y="391" text-anchor="middle" font-size="13">margin-top: 0</text>
+    <rect x="39" y="224" width="143" height="64" rx="4" fill="#E6F1F8" stroke="#355D73" stroke-width="2"/>
+    <text x="110.5" y="251" text-anchor="middle" font-size="17" font-weight="700" fill="#284C63">子（移動後）</text>
+    <text x="110.5" y="274" text-anchor="middle" font-size="13" fill="#284C63">margin-top: −150px</text>
+    <path d="M203 64H227 M182 224H227 M203 264H227 M182 344H227" fill="none" stroke="#526763" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M216 344V224" stroke="#28624F" fill="none" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <g font-size="15">
+      <text x="234" y="60" font-size="19" font-weight="700">0px</text>
+      <text x="234" y="82">前の要素の下端</text>
+      <text x="234" y="219" font-size="20" font-weight="700" fill="#284C63">200px</text>
+      <text x="234" y="239">子の上端</text>
+      <text x="234" y="267" font-size="19" font-weight="700">250px</text>
+      <text x="234" y="287">親の上端</text>
+      <text x="234" y="315" font-weight="700" fill="#28624F">150px上へ</text>
+      <text x="234" y="348" font-size="19" font-weight="700">350px</text>
+      <text x="234" y="369">子の通常位置</text>
+      <text x="234" y="402" fill="#526763">親の下側は省略</text>
+    </g>
+    <rect x="18" y="434" width="384" height="62" rx="7" fill="#E2F2E9"/>
+    <text x="210" y="458" font-size="18" font-weight="700" text-anchor="middle">250 ＋ 100 − 150 ＝ 200px</text>
+    <text x="210" y="482" font-size="15" text-anchor="middle">親の上端より50px上にある</text>
+    <text x="210" y="516" text-anchor="middle" font-size="12" fill="#4C6059">枠線・余白の色は位置を示す説明用の表示</text>
+  </g>
+</svg>

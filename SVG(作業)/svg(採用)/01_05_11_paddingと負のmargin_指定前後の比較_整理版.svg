@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="434" viewBox="0 0 420 434" role="img" aria-labelledby="title desc">
+  <title id="title">子の上marginを変えたときの子と後続の見出しの配置</title>
+  <desc id="desc">左は子の上margin0で親の上端から100px下に子が始まる。右は上margin−150pxで親の上端より50px上に子が始まる。親の上端は同じ高さ。右では左に比べて子と見出しが150px上に移動し、子と見出しの間隔はどちらも60pxで一定。</desc>
+  <rect width="420" height="434" rx="10" fill="#FAFAF7"/>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" fill="#283B37">
+    <text x="107" y="28" text-anchor="middle" font-size="16" font-weight="700">指定前</text>
+    <text x="107" y="50" text-anchor="middle" font-size="15">margin-top: 0</text>
+    <text x="313" y="28" text-anchor="middle" font-size="16" font-weight="700">指定後</text>
+    <text x="313" y="50" text-anchor="middle" font-size="15">margin-top: −150px</text>
+    <!-- 1 CSS px = 0.8 SVG unit; common parent top y134, child tops y214 / y94. -->
+    <rect x="16" y="134" width="182" height="244" fill="#F1F5F2" stroke="#536A61" stroke-width="2"/>
+    <rect x="17" y="135" width="180" height="79" fill="#E2F2E9"/>
+    <text x="107" y="171" text-anchor="middle" font-size="15" font-weight="700">上padding</text>
+    <text x="107" y="193" text-anchor="middle" font-size="18" font-weight="700">100px</text>
+    <rect x="35" y="214" width="144" height="64" rx="4" fill="#E6F1F8" stroke="#355D73" stroke-width="2"/>
+    <text x="107" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#284C63">子</text>
+    <rect x="35" y="278" width="144" height="48" fill="#FCEBD9"/>
+    <text x="107" y="308" text-anchor="middle" font-size="17" font-weight="700">60px</text>
+    <rect x="35" y="326" width="144" height="36" rx="4" fill="#E7ECEC" stroke="#526763" stroke-width="1.5"/>
+    <text x="107" y="350" text-anchor="middle" font-size="16" font-weight="700">見出し</text>
+    <rect x="222" y="134" width="182" height="124" fill="#F1F5F2" stroke="#536A61" stroke-width="2"/>
+    <rect x="223" y="135" width="180" height="79" fill="#E2F2E9"/>
+    <rect x="241" y="94" width="144" height="64" rx="4" fill="#E6F1F8" stroke="#355D73" stroke-width="2"/>
+    <text x="313" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#284C63">子</text>
+    <rect x="241" y="158" width="144" height="48" fill="#FCEBD9"/>
+    <text x="313" y="188" text-anchor="middle" font-size="17" font-weight="700">60px</text>
+    <rect x="241" y="206" width="144" height="36" rx="4" fill="#E7ECEC" stroke="#526763" stroke-width="1.5"/>
+    <text x="313" y="230" text-anchor="middle" font-size="16" font-weight="700">見出し</text>
+    <!-- Same parent-top guide crosses only the space between panels and child, not their labels. -->
+    <path d="M16 134H404" fill="none" stroke="#536A61" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <text x="107" y="120" text-anchor="middle" font-size="13" fill="#4C6059">親の上端</text>
+    <text x="313" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="#28624F">50px上にはみ出す</text>
+    <path d="M395 94v40m-5-40h10m-10 40h10" stroke="#28624F" stroke-width="1.7" fill="none"/>
+    <text x="313" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#28624F">子と見出しが</text>
+    <text x="313" y="311" text-anchor="middle" font-size="21" font-weight="700" fill="#28624F">150px上へ</text>
+    <rect x="18" y="390" width="384" height="32" rx="6" fill="#E2F2E9"/>
+    <text x="210" y="411" text-anchor="middle" font-size="15" font-weight="700">子と見出しの間隔は60pxのまま</text>
+  </g>
+</svg>
