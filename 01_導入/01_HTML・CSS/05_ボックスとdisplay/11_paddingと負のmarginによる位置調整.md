@@ -33,12 +33,12 @@ main
 
 ### 2. まず各値の役割を分ける
 
-| CSS | 役割 |
-| --- | --- |
-| `.before` の `margin-bottom: 250px` | 前の要素の下に250pxの余白 |
-| `.parent` の `padding-top: 100px` | 親の内側に100pxの余白 |
-| `.child` の `margin-top: -150px` | 子を通常位置より150px上へ |
-| `.child` の `margin-bottom: 60px` | 後続の見出しとの間隔を調整 |
+| CSS                                 | 役割                       |
+| ----------------------------------- | -------------------------- |
+| `.before` の `margin-bottom: 250px` | 前の要素の下に250pxの余白  |
+| `.parent` の `padding-top: 100px`   | 親の内側に100pxの余白      |
+| `.child` の `margin-top: -150px`    | 子を通常位置より150px上へ  |
+| `.child` の `margin-bottom: 60px`   | 後続の見出しとの間隔を調整 |
 
 ### 3. 子はどこに配置される？
 
