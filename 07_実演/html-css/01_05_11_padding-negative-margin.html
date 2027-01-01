@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>paddingと負のmarginによる位置調整｜実演</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#1f3535; --muted:#526763; --line:#cbd9d2; --green:#17624e;
+  --blue:#165b8a; --brown:#884924; --mint:#dff1e5;
+}
+* {box-sizing:border-box}
+body {margin:0;background:#f6f8f5;color:var(--ink);font:16px/1.65 system-ui,"Yu Gothic",Meiryo,sans-serif}
+main {max-width:1000px;margin:auto;padding:30px 24px 48px}
+p,h1,h2,figure,pre {margin:0}
+header {margin-bottom:21px}
+header p {font-size:15px;color:var(--muted);text-wrap:balance}
+h1 span {display:inline-block}
+.kicker {color:var(--green);font-size:12px;letter-spacing:.12em;font-weight:750}
+h1 {font-size:clamp(21px,3.4vw,30px);line-height:1.45;margin:6px 0}
+h2 {font-size:16px;line-height:1.55}
+.lab {display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,6fr);gap:18px;align-items:start}
+.panel {border:1px solid var(--line);border-radius:14px;background:white;padding:20px}
+.setting+.setting {border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.row {display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap}
+code,pre,output {font-family:Consolas,monospace}
+output {color:var(--green);font-size:18px;font-weight:700}
+.choices {display:flex;gap:6px;margin-top:10px}
+button {flex:1;min-width:0;min-height:42px;font:inherit;font-size:15px;font-weight:650;color:var(--green);background:white;border:1px solid #87aa9e;border-radius:8px;cursor:pointer}
+button:hover {background:#eef6f0}
+button[aria-pressed=true] {background:var(--green);color:white;border-color:var(--green)}
+:focus-visible {outline:3px solid #317db2;outline-offset:3px}
+input {display:block;width:100%;accent-color:var(--green);direction:rtl;margin:6px 0 0;height:28px;cursor:pointer}
+.note,figcaption {font-size:13px;color:var(--muted)}
+.reading {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 12px}
+.reading div {border-radius:8px;padding:10px 4px;text-align:center;font-size:13px;font-weight:650}
+.reading b {display:block;line-height:1.45;font-size:21px;font-variant-numeric:tabular-nums}
+.first {color:var(--blue);background:#edf5fb}
+.second {color:var(--brown);background:#fcf2e7}
+#explain {font-size:14px;line-height:1.75}
+figure.panel {padding:18px}
+.figure-title {text-align:center;margin-bottom:14px;font-size:15px}
+.plot {position:relative;--gutter:65px}
+.stack {display:flow-root;margin:0 var(--gutter);background:#fcf2e5;text-align:center;font-weight:700}
+.before {margin-bottom:250px;padding:9px 0;background:#e8eeef;box-shadow:inset 0 -2px #647776}
+.parent {
+  padding:100px 24px 20px;
+  background:linear-gradient(var(--mint) 100px,#f5faf6 100px);
+  box-shadow:inset 0 0 0 2px #233736;
+}
+.child {margin-top:-150px;margin-bottom:60px;padding:39px 0;background:#c5e2f8;color:#103f68;box-shadow:inset 0 0 0 2px #3576a6;border-radius:5px}
+.child span {position:relative;z-index:1;padding:2px 8px;background:#c5e2f8}
+.heading {margin:0;padding:7px 0;background:#dceaf2;color:#264763;font-size:15px}
+.measure {position:absolute;width:var(--gutter);display:flex;justify-content:center;align-items:center;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+.measure::before {content:"";position:absolute;inset:0 calc(50% - 1px);background:currentColor}
+.measure::after {content:"";position:absolute;inset:0 0 0 50%;border-block:1.5px solid}
+.measure span {position:relative;z-index:1;padding:2px;background:#fff;line-height:1.3;text-align:center}
+#near {left:0;color:var(--blue);justify-content:flex-end;padding-right:17px}
+#near::before {inset:0 13px 0 auto;width:2px}
+#near::after {left:calc(100% - 14px)}
+#far {right:0;color:var(--brown)}
+#far::after {inset:0 50% 0 0}
+#near.flat::before {display:none}
+#near.flat::after {border-bottom:0}
+.guide {position:absolute;left:var(--gutter);right:var(--gutter);border-top:1px dashed #31504e;pointer-events:none}
+#childEdge {border-color:#3576a6}
+#parentEdge {border-color:#233736}
+#sixty {position:absolute;text-align:center;left:var(--gutter);right:var(--gutter);font-size:13px;color:#485c55;line-height:60px}
+.legend {display:flex;flex-wrap:wrap;gap:3px 15px;justify-content:center;font-size:13px;margin:15px 0 6px}
+.legend span::before {content:"";display:inline-block;width:13px;height:10px;background:var(--mint);border:1px solid #729c82;margin-right:5px}
+.legend span:first-child::before {background:#fcf2e5;border-color:#c9a478}
+figcaption {text-align:center}
+details {margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary {cursor:pointer;color:var(--green);font-size:14px;font-weight:700}
+pre {margin-top:10px;background:#f1f6f4;font-size:14px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:750px) {
+  main {max-width:540px;padding:15px 10px 28px}
+  header {margin-bottom:12px}
+  header p {font-size:14px}
+  .lab {grid-template-columns:minmax(0,1fr);gap:10px}
+  .panel,figure.panel {padding:12px}
+  .setting+.setting {margin-top:10px;padding-top:10px}
+  .choices {margin-top:6px}
+  .reading {margin:12px 0 8px}
+  .reading div {padding:6px 2px}
+  .reading b {font-size:18px}
+  .plot {--gutter:54px}
+  .parent {padding-inline:17px}
+  .measure {font-size:12px}
+  .figure-title {margin-bottom:9px;font-size:14px}
+  h2 {font-size:15px}
+  .legend {font-size:12px;gap:5px 10px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">01 導入　/　05 ボックスとdisplay　/　11</p>
+    <h1>paddingと負のmargin<span>による位置調整</span></h1>
+    <p>親の上paddingは100px。青い子の上端は、どこまで上がるだろう？</p>
+  </header>
+  <div class="lab">
+    <section class="panel" aria-label="指定と結果">
+      <div class="setting">
+        <div class="row"><h2><label for="top">子の <code>margin-top</code></label></h2><output id="value" for="top">-150px</output></div>
+        <div class="choices" id="positions" role="group" aria-label="子の上margin">
+          <button data-v="0">0</button><button data-v="-100">-100px</button><button data-v="-150" aria-pressed="true">-150px</button>
+        </div>
+        <input type="range" min="-150" max="0" step="10" value="-150" id="top">
+        <p class="note">右に動かすほど、子が上がる。</p>
+      </div>
+      <div class="setting">
+        <h2>前の要素の <code>margin-bottom</code></h2>
+        <div class="choices" id="gaps" role="group" aria-label="前の要素の下margin">
+          <button data-v="250" aria-pressed="true">250px</button><button data-v="150">150px</button>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="reading">
+          <div class="first">親の上端から<b id="relative"></b></div>
+          <div class="second">前の要素の下端から<b id="distance"></b></div>
+        </div>
+        <p id="explain"></p>
+      </div>
+      <details>
+        <summary>位置を決めるCSSを見る</summary>
+        <pre id="css"></pre>
+      </details>
+    </section>
+    <figure class="panel">
+      <h2 class="figure-title">子の上端までの距離</h2>
+      <div class="plot">
+        <div class="stack">
+          <div class="before">前の要素</div>
+          <div class="parent">
+            <div class="child"><span>子</span></div>
+            <h2 class="heading">見出し</h2>
+          </div>
+        </div>
+        <div aria-hidden="true">
+          <div class="guide" id="parentEdge"></div>
+          <div class="guide" id="childEdge"></div>
+          <div class="measure" id="near"><span></span></div>
+          <div class="measure" id="far"><span></span></div>
+          <div id="sixty"></div>
+        </div>
+      </div>
+      <div class="legend"><span>前の要素の下margin</span><span>親の上padding</span></div>
+      <figcaption>黒い枠が親の範囲。点線は上端を示す補助線。<br>子と見出しの間隔は<span id="interval"></span>のまま。</figcaption>
+    </figure>
+  </div>
+</main>
+<script>
+const get = selector => document.querySelector(selector);
+const slider = get('#top');
+const beforeBox = get('.before');
+const parentBox = get('.parent');
+const childBox = get('.child');
+let gap = 250;
+const px = n => n + 'px';
+function mark(group, value) {
+  for (const button of get(group).querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.v) === value));
+  }
+}
+function drawMeasure(id, from, to) {
+  const bar = get(id);
+  bar.style.top = px(Math.min(from, to));
+  bar.style.height = px(Math.abs(to - from));
+  bar.classList.toggle('flat', from === to);
+  bar.querySelector('span').textContent = px(Math.abs(to - from));
+}
+function update() {
+  const mt = Number(slider.value);
+  beforeBox.style.marginBottom = px(gap);
+  childBox.style.marginTop = px(mt);
+  get('#value').textContent = px(mt);
+  slider.setAttribute('aria-valuetext',px(mt));
+  mark('#positions',mt);
+  mark('#gaps',gap);
+  const origin = get('.plot').getBoundingClientRect().top;
+  const edge = (el, side='top') => Math.round(el.getBoundingClientRect()[side] - origin);
+  const start = edge(beforeBox,'bottom');
+  const parentTop = edge(parentBox);
+  const childTop = edge(childBox);
+  const childBottom = edge(childBox,'bottom');
+  const interval = edge(get('.heading')) - childBottom;
+  const delta = childTop - parentTop;
+  const distance = childTop - start;
+  drawMeasure('#near',parentTop,childTop);
+  drawMeasure('#far',start,childTop);
+  get('#parentEdge').style.top = px(parentTop);
+  get('#childEdge').style.top = px(childTop);
+  get('#childEdge').hidden = delta === 0;
+  get('#sixty').style.top = px(childBottom);
+  get('#sixty').textContent = get('#interval').textContent = px(interval);
+  get('#relative').textContent = delta === 0 ? '同じ高さ' : px(Math.abs(delta)) + (delta < 0 ? '上' : '下');
+  get('#distance').textContent = px(distance) + '下';
+  const message = delta < 0 ? '親の上端から' + px(-delta) + 'はみ出す。'
+    : delta === 0 ? '親と子の上端がそろう。' : '子は親の上端より' + px(delta) + '下にある。';
+  const how = mt === 0 ? '上に動かさないので、' : px(-mt) + '上げると、';
+  const sum = delta === 0 ? px(gap) : gap + (delta < 0 ? ' − ' : ' ＋ ') + Math.abs(delta) + ' ＝ ' + px(distance);
+  get('#explain').textContent = how + message + '前の要素から子までは' + sum + '。';
+  get('#css').textContent = [
+    '.before {', '  margin-bottom: ' + px(gap) + ';', '}',
+    '.parent {', '  padding-top: ' + getComputedStyle(parentBox).paddingTop + ';', '}',
+    '.child {', '  margin-top: ' + px(mt) + ';', '  margin-bottom: ' + getComputedStyle(childBox).marginBottom + ';', '}',
+    '.heading {', '  margin: 0;', '}'
+  ].join('\n');
+}
+for (const button of document.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    if (button.parentElement.id === 'positions') slider.value = button.dataset.v;
+    else gap = Number(button.dataset.v);
+    update();
+  });
+}
+slider.addEventListener('input', update);
+window.addEventListener('resize', update);
+document.fonts.ready.then(update);
+update();
+</script>
+</body>
+</html>
