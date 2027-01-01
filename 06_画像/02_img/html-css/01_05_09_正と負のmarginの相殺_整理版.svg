@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="455" viewBox="0 0 620 455" role="img" aria-labelledby="title desc">
+  <title id="title">正と負のmarginが相殺する例</title>
+  <desc id="desc">Aの下marginは40px。Bの上marginが0pxの場合と−10pxの場合を比べる。Aの上端は変わらず、Bが10px上へ詰まり、実際の間隔が40pxから30pxになる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" refX="6" refY="4" orient="auto"><path d="M1 1L6 4 1 7" fill="none" stroke="#28624F" stroke-width="1.5" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:system-ui,'Yu Gothic',sans-serif;fill:#283B37}
+      .head{font-size:23px;font-weight:700}
+      .caption{font-size:20px;fill:#596A65}
+      .name{font-size:25px;font-weight:700}
+      .distance{font-size:23px;font-weight:700;fill:#78532F}
+      .green{font-size:22px;font-weight:700;fill:#28624F}
+      .a{fill:#E6F1F8;stroke:#59796E;stroke-width:2}
+      .b{fill:#E2F2E9;stroke:#59796E;stroke-width:2}
+      .gap{fill:#FCEBD9}
+      .guide{stroke:#7C8985;stroke-width:2;stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="620" height="455" rx="16" fill="#FAFAF7"/>
+  <rect x="12" y="12" width="288" height="347" rx="12" fill="#fff" stroke="#C4D4CD"/>
+  <rect x="320" y="12" width="288" height="347" rx="12" fill="#fff" stroke="#C4D4CD"/>
+  <text class="head" x="156" y="48" text-anchor="middle">変更前</text>
+  <text class="head" x="464" y="48" text-anchor="middle">変更後</text>
+  <text class="caption" x="156" y="77" text-anchor="middle">Bの上：0px</text>
+  <text class="caption" x="464" y="77" text-anchor="middle">Bの上：−10px</text>
+  <!-- 実際の80pxの箱は100図単位、CSS pxの長さを1.25倍に描画。 -->
+  <g transform="translate(40 94)">
+    <rect class="gap" x="0" y="100" width="232" height="50"/>
+    <rect class="a" x="0" y="0" width="232" height="100" rx="5"/>
+    <rect class="b" x="0" y="150" width="232" height="100" rx="5"/>
+    <g text-anchor="middle">
+      <text class="name" x="116" y="48">子A</text>
+      <text class="caption" x="116" y="77">下margin：40px</text>
+      <text class="distance" x="116" y="134">40px</text>
+      <text class="name" x="116" y="193">子B</text>
+      <text class="caption" x="116" y="222">上margin：0px</text>
+    </g>
+  </g>
+  <g transform="translate(348 94)">
+    <rect class="gap" x="0" y="100" width="232" height="37.5"/>
+    <rect class="a" x="0" y="0" width="232" height="100" rx="5"/>
+    <rect class="b" x="0" y="137.5" width="232" height="100" rx="5"/>
+    <g text-anchor="middle">
+      <text class="name" x="116" y="48">子A</text>
+      <text class="caption" x="116" y="77">下margin：40px</text>
+      <text class="distance" x="116" y="126.5">30px</text>
+      <text class="name" x="116" y="181">子B</text>
+      <text class="caption" x="116" y="210">上margin：−10px</text>
+    </g>
+    <path class="guide" d="M232 150H252"/>
+    <path d="M248 150V137.5" stroke="#28624F" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="12" y="373" width="596" height="70" rx="11" fill="#E2F2E9"/>
+  <text class="green" x="310" y="401" text-anchor="middle">40 + (−10) = 30px</text>
+  <text x="310" y="429" text-anchor="middle" font-size="20">Aは動かず、Bが10px上へ詰まる</text>
+</svg>

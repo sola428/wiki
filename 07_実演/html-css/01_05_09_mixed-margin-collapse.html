@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>負のmarginを含むマージン相殺｜実演</title>
+<style>
+:root{color-scheme:light;--bg:#FAFAF7;--paper:#fff;--ink:#283B37;--muted:#596A65;--line:#C6D6CE;--green:#28624F;--mint:#E2F2E9;--blue:#E6F1F8;--orange:#FCEBD9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
+main{width:min(860px,100%);margin:auto;padding:26px 18px 42px}
+h1{font-size:clamp(22px,4vw,29px);line-height:1.4;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 12px;text-align:center}
+p{margin:0 0 10px}.hint{font-size:14px;color:var(--muted)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.control{display:block;background:#F5F8F6;border:1px solid #DAE5E0;border-radius:9px;padding:10px;font-size:14px;font-weight:650}
+.inputline{display:flex;align-items:center;gap:5px;margin-top:6px}
+input{width:100%;min-width:0;border:1px solid #90ACA0;border-radius:7px;padding:8px 7px;background:white;color:var(--ink);font:inherit;font-size:17px;font-variant-numeric:tabular-nums}
+.inputline span{font-size:13px;color:var(--muted)}
+.preset-title{font-weight:700;font-size:14px;margin:16px 0 8px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+button{min-height:44px;border:1px solid #8BA99C;border-radius:8px;background:#fff;color:var(--green);font:inherit;font-size:14px;padding:8px;font-weight:600;cursor:pointer}
+button:hover{background:#F0F7F3}button[aria-pressed=true]{background:var(--mint);border:2px solid var(--green);padding:7px}
+button:focus-visible,input:focus-visible{outline:3px solid #3B789E;outline-offset:3px}
+#reset{margin-top:12px}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.result-block{background:#F5F8F6;border-radius:9px;padding:12px}
+.result-block strong{display:block;font-size:23px;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.3}
+.result-block span{font-size:13px;color:var(--muted)}
+.calculation{background:var(--mint);padding:12px;border-radius:9px;margin-bottom:14px}
+.calculation strong{display:block;font-size:19px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.calculation p{margin:0;font-size:14px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lane{min-width:0;background:#F7FAF8;border:1px solid var(--line);border-radius:9px;padding:12px 8px}
+.plot{position:relative;padding-right:56px;min-height:304px}
+.stack{display:block;position:relative;background:var(--orange);padding:0;border:0;margin:0}
+.unit{display:block;position:relative;height:112px;margin:0;padding:0;border:0;line-height:1.5;font-size:15px;font-weight:700;text-align:center;box-shadow:inset 0 0 0 1px #65867A}
+.unit .name{position:relative;display:block;padding-top:7px;z-index:2}
+.child-a{background:var(--blue)}.child-b{background:var(--mint)}
+.overlay{position:absolute;inset:0;pointer-events:none}
+.distance{position:absolute;right:0;width:54px;transform:translateY(-50%);display:flex;align-items:center;gap:4px;font-size:12px;font-variant-numeric:tabular-nums;font-weight:700;color:#755332;white-space:nowrap}
+.distance:before{content:"";height:1px;width:7px;background:#9A663A;flex-shrink:0}
+.overlap{position:absolute;left:0;right:56px;background:repeating-linear-gradient(135deg,rgba(155,106,60,.16) 0 4px,rgba(252,235,217,.05) 4px 8px);border:1px dashed #96663E;z-index:1}
+.a-end{position:absolute;left:0;right:56px;border-top:1px dashed #815E40;height:0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;margin-top:12px;color:var(--muted)}
+.swatch{display:inline-block;width:15px;height:11px;vertical-align:middle;border-radius:2px;border:1px solid #A88362;background:var(--orange)}
+.striped{background:repeating-linear-gradient(135deg,#E8CEB1 0 3px,#FAF4E8 3px 6px)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:8px;background:var(--blue);color:#2C5060;font:13px/1.6 ui-monospace,Consolas,monospace;margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #DEE7E2;padding:8px 3px;text-align:right}th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);font-size:13px}
+.foot{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media(max-width:520px){
+  main{padding:18px 9px 30px}section{padding:12px;margin-top:12px}.controls,.result,.comparison{gap:7px}.control{padding:8px;font-size:13px}
+  .presets{gap:6px}button{font-size:13px;padding:8px 4px}button[aria-pressed=true]{padding:7px 3px}
+  .lane{padding:8px 4px}.plot{padding-right:44px}.distance{width:42px;font-size:11px;gap:2px}.distance:before{width:5px}.overlap,.a-end{right:44px}
+  .unit{font-size:14px}.result-block{padding:9px}.result-block strong{font-size:19px}.result-block span{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>負のmarginを含むマージン相殺</h1>
+  <p class="hint">Aの下marginとBの上marginを変えて、2つの箱の間隔を確認しよう。</p>
+  <section aria-labelledby="settings">
+    <h2 id="settings">marginの指定値</h2>
+    <p class="hint">各箱の高さは112px。通常フローで、隣り合う上下marginは相殺する条件です。</p>
+    <div class="controls">
+      <label class="control">Aの下margin <span class="inputline"><input type="number" id="a" min="-80" max="80" step="1" value="40" inputmode="numeric" aria-label="Aの下margin"><span>px</span></span></label>
+      <label class="control">Bの上margin <span class="inputline"><input type="number" id="b" min="-80" max="80" step="1" value="-10" inputmode="numeric" aria-label="Bの上margin"><span>px</span></span></label>
+    </div>
+    <p class="hint">−80〜80pxの整数を入力できます。</p>
+    <p class="preset-title">組み合わせで比較</p>
+    <div class="presets" id="presets">
+      <button type="button" data-a="40" data-b="30">40 と 30</button>
+      <button type="button" data-a="40" data-b="-10">40 と −10</button>
+      <button type="button" data-a="40" data-b="-40">40 と −40</button>
+      <button type="button" data-a="40" data-b="-50">40 と −50</button>
+      <button type="button" data-a="-20" data-b="-35">−20 と −35</button>
+    </div>
+    <button type="button" id="reset">初期値に戻す</button>
+  </section>
+  <section aria-labelledby="result">
+    <h2 id="result">相殺結果</h2>
+    <div class="result">
+      <div class="result-block"><span>相殺後の間隔（実測）</span><strong id="actual">30px</strong></div>
+      <div class="result-block"><span>箱の関係</span><strong id="relation">30px離れる</strong></div>
+    </div>
+    <div class="calculation" aria-live="polite"><strong id="formula"></strong><p id="explanation"></p></div>
+    <div class="comparison">
+      <div class="lane"><h3>比較：Bの上が0</h3><div class="plot"><div class="stack" id="before"></div><div class="overlay" id="beforeOverlay" aria-hidden="true"></div></div></div>
+      <div class="lane"><h3>現在の指定</h3><div class="plot"><div class="stack" id="after"></div><div class="overlay" id="afterOverlay" aria-hidden="true"></div></div></div>
+    </div>
+    <div class="legend"><span><i class="swatch"></i> 正の間隔</span><span><i class="swatch striped"></i> 重なる範囲</span></div>
+    <p class="foot">左はAの指定を保ち、Bの上marginだけを0にした比較です。淡いオレンジと斜線は説明用で、marginそのものに背景色はありません。</p>
+    <pre id="code" aria-label="現在のCSS"></pre>
+  </section>
+  <section aria-labelledby="measure">
+    <h2 id="measure">上端のY座標と間隔（px）</h2>
+    <table><thead><tr><th scope="col">項目</th><th scope="col">Bの上が0</th><th scope="col">現在</th></tr></thead><tbody id="measurements"></tbody></table>
+    <p class="foot">Aの上端を0として、実際のCSSレイアウトからAの下端とBの上端を計測しています。</p>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  let a=40,b=-10;
+  const q=s=>document.querySelector(s), aField=q('#a'),bField=q('#b');
+  const before=q('#before'),after=q('#after');
+  const presets=[...document.querySelectorAll('#presets button')];
+  const show=n=>n<0?'−'+Math.abs(n):String(n);
+  const collapsed=(first,second)=>Math.max(0,first,second)+Math.min(0,first,second);
+  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+  for(const stack of [before,after]){
+    stack.append(el('div','unit child-a'),el('div','unit child-b'));
+    stack.children[0].append(el('span','name','子A'));
+    stack.children[1].append(el('span','name','子B'));
+  }
+  function lay(stack,m1,m2){
+    stack.children[0].style.marginBottom=m1+'px';
+    stack.children[1].style.marginTop=m2+'px';
+    const ar=stack.children[0].getBoundingClientRect(),br=stack.children[1].getBoundingClientRect();
+    return {aEnd:Math.round(ar.bottom-ar.top),bTop:Math.round(br.top-ar.top),gap:Math.round(br.top-ar.bottom)};
+  }
+  function overlay(container,data){
+    container.replaceChildren();
+    const tag=el('div','distance',show(data.gap)+'px');
+    tag.style.top=((data.aEnd+data.bTop)/2)+'px';
+    container.append(tag);
+    if(data.gap<0){
+      const overlap=el('div','overlap');overlap.style.top=data.bTop+'px';overlap.style.height=(-data.gap)+'px';container.append(overlap);
+      const guide=el('div','a-end');guide.style.top=data.aEnd+'px';container.append(guide);
+    }
+  }
+  function formula(a,b,answer){
+    if(a>=0&&b>=0)return ['大きい方：'+show(answer)+'px','両方が0以上なので、大きい方が有効な間隔になります。'];
+    if(a<=0&&b<=0)return ['小さい方：'+show(answer)+'px','両方が0以下なので、より小さい方（絶対値が大きい方）が有効な間隔になります。'];
+    return [show(a)+' + ('+show(b)+') = '+show(answer)+'px','正と負が混在するので、2つを足し合わせます。'];
+  }
+  function update(){
+    const reference=lay(before,a,0),current=lay(after,a,b),expected=collapsed(a,b);
+    overlay(q('#beforeOverlay'),reference);overlay(q('#afterOverlay'),current);
+    q('#actual').textContent=show(current.gap)+'px';
+    q('#relation').textContent=current.gap>0?current.gap+'px離れる':current.gap<0?Math.abs(current.gap)+'px重なる':'接する';
+    const [expression,explanation]=formula(a,b,expected);
+    q('#formula').textContent=expression;
+    q('#explanation').textContent=current.gap===expected?explanation:'計算値と実測値が一致していません。再読み込みしてください。';
+    presets.forEach(p=>p.setAttribute('aria-pressed',String(Number(p.dataset.a)===a&&Number(p.dataset.b)===b)));
+    q('#code').textContent=['.child-a, .child-b { height: 112px; margin: 0; }','.child-a { margin-bottom: '+a+'px; }','.child-b { margin-top: '+b+'px; }'].join('\n');
+    const rows=q('#measurements');rows.replaceChildren();
+    [['Aの下端',reference.aEnd,current.aEnd],['Bの上端',reference.bTop,current.bTop],['間隔',reference.gap,current.gap]].forEach(row=>{
+      const tr=el('tr');row.forEach((value,i)=>{const cell=el(i?'td':'th','',i?show(value):value);if(!i)cell.scope='row';tr.append(cell)});rows.append(tr);
+    });
+  }
+  function setValues(first,second){a=first;b=second;aField.value=String(a);bField.value=String(b);update()}
+  [aField,bField].forEach((field,index)=>{
+    field.addEventListener('input',()=>{
+      if(field.value===''||!Number.isFinite(field.valueAsNumber))return;
+      const value=Math.min(80,Math.max(-80,Math.round(field.valueAsNumber)));
+      if(index===0)a=value;else b=value;update();
+    });
+    field.addEventListener('change',()=>{field.value=String(index===0?a:b);update()});
+  });
+  presets.forEach(p=>p.addEventListener('click',()=>setValues(Number(p.dataset.a),Number(p.dataset.b))));
+  q('#reset').addEventListener('click',()=>setValues(40,-10));
+  addEventListener('resize',update);update();
+})();
+</script>
+</body>
+</html>
